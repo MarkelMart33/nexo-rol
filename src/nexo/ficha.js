@@ -239,5 +239,12 @@
     };
   }
 
+  // La rueda del ratón sobre una casilla numérica con el foco le cambiaba el número (escribías 15 PX y quedaban 17).
+  // Al soltar el foco antes de que actúe, lo escrito se queda como está y la rueda solo desplaza la página. Vale para toda la app.
+  document.addEventListener('wheel', event => {
+    const input = document.activeElement;
+    if (input?.type === 'number' && event.target === input) input.blur();
+  }, { capture: true, passive: true });
+
   window.NEXO_FICHA = { create, view, close: closeView, sheetHtml, scrub, conform, accept, esc };
 })();
