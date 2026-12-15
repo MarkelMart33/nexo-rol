@@ -36,7 +36,7 @@ Sistemas y edición de referencia (no mezcles ediciones):
   - `profile.js` / `profile.css`: perfil (cuenta, nombre de usuario, contraseña, accesos a campañas y personajes).
   - `apartados.js` / `apartados.css`: pestañas Personajes / Campañas / Manual comunes, campañas por sistema y lector del manual.
   - `dice.js` / `dice.css`: lanzador de dados 3D de todos los sistemas (`window.NEXO_DICE`).
-  - `ficha.js` / `ficha.css`: lo común de las fichas (`window.NEXO_FICHA`): exportar, importar, hoja para imprimir y la ventanita de regla de `term(id, texto)`.
+  - `ficha.js` / `ficha.css`: lo común de las fichas (`window.NEXO_FICHA`): exportar, importar, hoja para imprimir y la ventanita de regla de `term(id, texto)`. También evita, en toda la app, que la rueda del ratón cambie el número de un `input type="number"`.
   - `copias.js`: archivos de ficha y copia de seguridad completa (`window.NEXO_COPIAS`).
   - `juego.js` / `juego.css`: panel «En juego» de las fichas (`window.NEXO_JUEGO`): contadores, estados y descansos.
   - `partida.js` / `partida.css`: modo partida (`window.NEXO_PARTIDA`), la ficha en pequeño para jugar en el móvil con la pantalla encendida (Wake Lock). Cada sistema le pasa `view(ch)` (título, números de un vistazo y grupos de tiradas, con `NEXO_PARTIDA.pick` para sacarlos de su `sheetData`) y `roll(clave, { adv })`; el panel «En juego» se monta dentro con `data-nj-open`, que lo deja siempre abierto. `view` puede llevar ayudas para quien empieza: `hint` en números y tiradas, `note` y `help` en cada grupo y `guide` (papel, turno, reglas básicas); «Cómo usar el modo partida» se añade solo. El `onDelta` de `NEXO_JUEGO.create` deja a un sistema añadir un aviso con botón al cambiar un contador (la concentración de D&D).
