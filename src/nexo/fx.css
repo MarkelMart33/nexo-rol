@@ -17,11 +17,11 @@
 .fx .cth{--fx-s:0 0 0;--fx-g:127 209 168;--fx-h:255 250 236;--fx-ha:.5}
 .fx .pf{--fx-s:5 1 10;--fx-g:95 214 198;--fx-h:255 246 224;--fx-ha:.55}
 .fx #gameApp,.fx .game-selector,.fx .topbar{--fx-s:0 0 0;--fx-g:117 231 223;--fx-h:160 255 245;--fx-ha:.07}
-.fx .nexo-systems,.fx .nexo-profile,.fx .auth-gate{--fx-s:10 5 2;--fx-g:246 199 125;--fx-h:255 248 226;--fx-ha:.6}
+.fx .nexo-profile,.fx .auth-gate{--fx-s:10 5 2;--fx-g:246 199 125;--fx-h:255 248 226;--fx-ha:.6}
 
 /* ───── Brillo bajo el puntero y onda al pulsar (los pone fx.js) ───── */
 .fx-glare{position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgb(var(--fx-g)/.2),rgb(var(--fx-h)/.07) 38%,transparent 66%);mix-blend-mode:screen;animation:fx-fade .25s ease-out}
-.fx .dnd .fx-glare,.fx .vtm-da .fx-glare,.fx .nexo-systems .fx-glare,.fx .nexo-profile .fx-glare{background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgb(255 250 232/.42),rgb(255 250 232/.1) 40%,transparent 66%);mix-blend-mode:soft-light}
+.fx .dnd .fx-glare,.fx .vtm-da .fx-glare,.fx .nexo-profile .fx-glare{background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgb(255 250 232/.42),rgb(255 250 232/.1) 40%,transparent 66%);mix-blend-mode:soft-light}
 .fx-ripple{position:absolute;inset:0;z-index:1;border-radius:inherit;overflow:hidden;pointer-events:none}
 .fx-ripple::before{content:'';position:absolute;left:var(--rx);top:var(--ry);width:var(--rs);height:var(--rs);margin:calc(var(--rs)/-2) 0 0 calc(var(--rs)/-2);border-radius:50%;background:radial-gradient(circle,rgb(var(--fx-h)/.34),rgb(var(--fx-g)/.16) 45%,transparent 70%);animation:fx-ripple .6s var(--fx-ease) forwards}
 @keyframes fx-fade{from{opacity:0}}
@@ -90,10 +90,7 @@
 .fx :is(.dnd,.vtm,.tor,.cth,.pf){scrollbar-color:rgb(var(--fx-g)/.55) transparent;scrollbar-width:thin}
 .fx :is(.dnd,.vtm,.tor,.cth,.pf) ::selection{background:rgb(var(--fx-g)/.38)}
 
-/* ───── Mesa, cuenta y perfil ───── */
-.fx .mesa-light{background:radial-gradient(ellipse 46% 40% at var(--fx-lx,30%) var(--fx-ly,14%),#ffd99a30,transparent 70%),radial-gradient(ellipse 45% 38% at 30% 14%,#ffd99a14,transparent 70%);transition:background .2s}
-.fx .mesa-note{box-shadow:0 1px 0 #fff8 inset,0 2px 3px #0005,0 16px 26px -10px #000c,0 40px 50px -30px #000}
-.fx .mesa-tag{box-shadow:0 2px 3px #0006,0 14px 22px -8px #000d,0 30px 40px -24px #000,inset 0 0 0 1px #3c1b0b,inset 0 1px 0 #ffffff2e}
+/* ───── Cuenta ───── */
 .fx html .auth-card,.fx .auth-card{box-shadow:0 1px 0 #fff8 inset,0 3px 5px #0005,0 24px 40px -14px #000d,0 60px 80px -40px #000}
 
 /* ───── Traveller: cristal con profundidad ───── */
@@ -134,7 +131,5 @@
 .fx .prf-go{transition:transform .25s var(--fx-ease),box-shadow .3s var(--fx-ease)}
 .fx .prf-go:hover{transform:translateY(-2px);box-shadow:var(--fx-e2)}
 
-/* ───── Mesa: los objetos proyectan sombra hacia donde no está la lámpara ───── */
-.fx .obj{transition:transform .45s cubic-bezier(.2,.9,.3,1.15),filter .45s}
-.fx .obj:hover,.fx .obj:focus-visible{filter:drop-shadow(0 40px 30px #000b) drop-shadow(0 10px 8px #0007) brightness(1.06)}
+/* ───── Movimiento reducido ───── */
 @media(prefers-reduced-motion:reduce){.fx #appHome .app-tile::after{display:none}.fx .prf-button:hover,.fx .prf-button:active,.fx .prf-go:hover{transform:none}}

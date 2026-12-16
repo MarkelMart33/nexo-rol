@@ -586,8 +586,8 @@
       return `<button class="vtm-card" data-open="${esc(ch.id)}"><span class="vtm-card-sigil">${esc((ch.name || '?').trim().charAt(0).toUpperCase() || '?')}</span><span class="vtm-card-copy"><b>${esc(ch.name || 'Vástago sin nombre')}</b><small>${esc(clanOf(ch).name)} · ${generation(ch)}ª generación${ch.concept ? ' · ' + esc(ch.concept) : ''}</small>${juego?.brief(ch) ? `<i class="vtm-card-play">${esc(juego.brief(ch))}</i>` : ''}</span><span class="vtm-badge ${done ? 'is-done' : ''}">${done ? 'COMPLETO' : 'EN CREACIÓN'}</span></button>`;
     }).join('') : (side === 'da' ? '<div class="vtm-empty"><span>✠</span><b>El códice aún está en blanco</b><small>Escribe en él el nombre de tu primer Cainita.</small></div>' : '<div class="vtm-empty"><span>☩</span><b>La noche aún está vacía</b><small>Abraza a tu primer vástago de las noches modernas.</small></div>');
     const intro = side === 'da'
-      ? `<h1>Crónicas de los Cainitas</h1><p class="vtm-intro">Anno Domini MCCXLII. Crea a tus Cainitas con las reglas de Edad Oscura V20: sus clanes, sus sendas, sus habilidades y trasfondos, puntos gratuitos y experiencia.</p><div class="vtm-actions"><button class="vtm-button" data-new="da">✚ ESCRIBIR UN NUEVO CAINITA</button>${kit?.importButton() || ''}<button class="vtm-button ghost" data-exit>← VOLVER A LA MESA</button></div>`
-      : `<h1>Tus vástagos</h1><p class="vtm-intro">Crea personajes de las noches modernas con las reglas de V20: prioridades de atributos y habilidades, disciplinas, trasfondos, virtudes, puntos gratuitos y experiencia.</p><div class="vtm-actions"><button class="vtm-button" data-new="v20">✚ ABRAZAR UN NUEVO VÁSTAGO</button>${kit?.importButton() || ''}<button class="vtm-button ghost" data-exit>← VOLVER A LA MESA</button></div>`;
+      ? `<h1>Crónicas de los Cainitas</h1><p class="vtm-intro">Anno Domini MCCXLII. Crea a tus Cainitas con las reglas de Edad Oscura V20: sus clanes, sus sendas, sus habilidades y trasfondos, puntos gratuitos y experiencia.</p><div class="vtm-actions"><button class="vtm-button" data-new="da">✚ ESCRIBIR UN NUEVO CAINITA</button>${kit?.importButton() || ''}<button class="vtm-button ghost" data-exit>← TODOS LOS SISTEMAS</button></div>`
+      : `<h1>Tus vástagos</h1><p class="vtm-intro">Crea personajes de las noches modernas con las reglas de V20: prioridades de atributos y habilidades, disciplinas, trasfondos, virtudes, puntos gratuitos y experiencia.</p><div class="vtm-actions"><button class="vtm-button" data-new="v20">✚ ABRAZAR UN NUEVO VÁSTAGO</button>${kit?.importButton() || ''}<button class="vtm-button ghost" data-exit>← TODOS LOS SISTEMAS</button></div>`;
     frame(`${ap?.tabs('personajes') || ''}${intro}<div class="vtm-list">${cards}</div>`);
     host.querySelectorAll('[data-new]').forEach(button => button.addEventListener('click', () => openEditor(newCharacter(button.dataset.new))));
     host.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
@@ -982,16 +982,7 @@
   window.addEventListener('pagehide', flushSave);
 
   // Resumen de las fichas para el perfil.
-  const list = () => load().characters.map(ch => ({ id: ch.id, name: ch.name, summary: `${clanOf(ch).name} · ${era(ch).name}` }));
-
-  // El manuscrito de Edad Oscura vive en la mesa del selector: sus estilos se cargan desde el inicio.
-  const tableStyles = document.createElement('link');
-  tableStyles.rel = 'stylesheet';
-  tableStyles.href = './src/vampiro/vampire-mesa.css?v=2';
-  const tableFonts = document.createElement('link');
-  tableFonts.rel = 'stylesheet';
-  tableFonts.href = 'https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap';
-  document.head.append(tableFonts, tableStyles);
+  const list = () => load().characters.map(ch => ({ id: ch.id, name: ch.name, era: ch.era, summary: `${clanOf(ch).name} · ${era(ch).name}` }));
 
   window.NEXO_VAMPIRE = { open, close, list };
 })();

@@ -1,4 +1,4 @@
-/* NEXO · vistas generales (carga, cuenta, perfil y mesa) con la misma madera, papel y cuero. */
+/* NEXO · vistas generales: carga, cuenta y perfil. Cuenta y perfil comparten madera, papel y cuero. */
 :root{
   --nexo-wood:
     radial-gradient(ellipse 60% 50% at 28% 12%,#f6c77d38,transparent 70%),
@@ -16,17 +16,16 @@
 /* Sello de lacre con la N de NEXO */
 .nexo-seal{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#b0303a,#7d1620 62%,#5a0e16);color:#f1c9b0;font:400 34px/1 var(--nexo-fell);text-shadow:0 -1px 0 #3c070c;box-shadow:0 0 0 4px #8a1c26,0 0 0 6px #6a1119,0 8px 14px -4px #000c,inset 0 2px 4px #ffffff30;clip-path:polygon(50% 0,61% 4%,72% 2%,79% 11%,90% 13%,92% 25%,100% 33%,97% 45%,100% 57%,93% 66%,93% 79%,82% 84%,76% 95%,63% 94%,52% 100%,41% 95%,29% 98%,22% 88%,10% 85%,9% 72%,1% 63%,4% 51%,0 39%,8% 30%,9% 17%,21% 13%,27% 3%,39% 5%)}
 
-/* Pantalla de carga inicial (las transiciones internas de Traveller conservan su estilo) */
-.intro-screen:not(.transition-overlay){background:var(--nexo-wood)}
-.intro-screen:not(.transition-overlay) .intro-content{width:min(260px,72vw)}
-.intro-screen:not(.transition-overlay) .intro-mark{width:84px;height:84px;border:0;border-radius:50%;color:#f1c9b0;font:400 40px/1 var(--nexo-fell);text-shadow:0 -1px 0 #3c070c;background:radial-gradient(circle at 38% 32%,#b0303a,#7d1620 62%,#5a0e16);box-shadow:0 0 0 4px #8a1c26,0 0 0 6px #6a1119,0 10px 18px -4px #000c;animation:nexo-stamp .6s cubic-bezier(.2,1.4,.4,1) .15s backwards}
+/* Pantalla de carga inicial: la misma oscuridad cálida que la portada (las transiciones internas de Traveller conservan su estilo) */
+.intro-screen:not(.transition-overlay){background:#100904}
+.intro-screen:not(.transition-overlay) .intro-content{width:min(260px,72vw);align-items:stretch}
+.intro-screen:not(.transition-overlay) .intro-mark{display:block;width:auto;height:auto;border:0;border-radius:0;color:#ffedd7;font:500 51px/.9 'Inter Variable',Inter,ui-sans-serif,system-ui,sans-serif;text-shadow:none}
 .intro-screen:not(.transition-overlay) .intro-mark:after{display:none}
-.intro-screen:not(.transition-overlay) p{margin:22px 0 10px;font:400 22px var(--nexo-hand);letter-spacing:0;color:#f3e2c2;text-shadow:0 2px 6px #0009}
-.intro-screen:not(.transition-overlay) .intro-progress{height:3px;border:0;border-radius:2px;background:#ffffff14}
-.intro-screen:not(.transition-overlay) .intro-progress span{background:#efe2c4;box-shadow:none;border-radius:2px}
-@keyframes nexo-stamp{from{opacity:0;transform:scale(1.8) rotate(-12deg)}}
+.intro-screen:not(.transition-overlay) p{margin:12px 0 18px;font:500 12px/1.2 'Inter Variable',Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;color:#ffedd7c4}
+.intro-screen:not(.transition-overlay) .intro-progress{height:1px;border:0;background:#40372e}
+.intro-screen:not(.transition-overlay) .intro-progress span{background:#ffedd7;box-shadow:none}
 
-/* Pantalla de cuenta: una carta clavada sobre la mesa */
+/* Pantalla de cuenta: una carta clavada sobre la madera */
 html .auth-gate{position:fixed;inset:0;z-index:1150;min-height:0;overflow:auto;padding:40px 18px;background:var(--nexo-wood)}
 html .auth-gate[hidden]{display:none}
 html .auth-card{position:relative;margin:auto;width:min(100%,440px);padding:34px 34px 26px;border:0;border-radius:2px;background:var(--nexo-paper-lines),var(--nexo-paper);color:var(--nexo-ink);transform:rotate(-1deg);box-shadow:0 1px 0 #fff8 inset,0 26px 40px -16px #000d,0 4px 8px #0006;animation:nexo-letter .7s cubic-bezier(.2,.9,.3,1.15) backwards}

@@ -18,7 +18,7 @@ html.fx :is(.nexo-profile,.auth-gate){--nx-focus:#9b3b1d}
 html.fx :is(.dnd,.vtm,.tor,.cth,.pf,.nexo-profile,.auth-gate,.nd-panel) :is(button,a[href],summary,select,input,textarea,[tabindex]):focus-visible,
 html.fx .nd-fab:focus-visible{outline:2px solid var(--nx-focus);outline-offset:2px}
 
-/* ───── La mesa y la PDA no se dibujan debajo de un sistema abierto (ahorra batería en el móvil) ───── */
+/* ───── La portada y la PDA no se dibujan debajo de un sistema abierto (ahorra batería en el móvil) ───── */
 html:is(.nexo-dnd-open,.nexo-vampire-open,.nexo-tormentas-open,.nexo-cthulhu-open,.nexo-pathfinder-open) :is(.nexo-systems,.app-shell){display:none}
 
 /* ───── Cabecera de cada sistema: una sola línea y letra legible ───── */

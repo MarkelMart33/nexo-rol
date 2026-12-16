@@ -381,7 +381,7 @@
     }
     return cards.get(key);
   }
-  const needAccount = p => `<section class="${p}-panel ap-panel ng-panel"><h2>Campaña compartida</h2><p class="${p}-note">Para compartir una campaña o entrar en la de otra persona hace falta una cuenta de NEXO, porque el grupo se reúne en la nube. Vuelve a la mesa, abre tu perfil y entra o crea una: es gratis.</p></section>`;
+  const needAccount = p => `<section class="${p}-panel ap-panel ng-panel"><h2>Campaña compartida</h2><p class="${p}-note">Para compartir una campaña o entrar en la de otra persona hace falta una cuenta de NEXO, porque el grupo se reúne en la nube. Vuelve a la vista principal, abre tu perfil y entra o crea una: es gratis.</p></section>`;
   const liveBox = (system, id) => `<label class="ap-check ng-live"><input type="checkbox" data-ng-live ${cache.live[system]?.id === id ? 'checked' : ''}><span><b>Mis tiradas van al grupo, en directo</b><small>Mientras esté marcado, lo que tires en ${esc(SYSTEM_NAMES[system] || 'este sistema')} le aparece a los demás al momento. En la ventana de dados puedes tirar en oculto.</small></span></label>`;
   const flashTo = (node, message) => { const box = node.querySelector('[data-ng-flash]'); if (box) { box.textContent = message || ''; box.hidden = !message; } };
 

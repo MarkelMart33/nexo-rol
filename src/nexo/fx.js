@@ -3,7 +3,6 @@
  * - Entrada de cada vista nueva, distinta en cada sistema en las portadas y un fundido corto en las fichas.
  * - Brillo que sigue al puntero e inclinación suave en tarjetas, casillas y botones.
  * - Onda al pulsar y sombra de la cabecera al desplazar la página.
- * - La lámpara de la mesa sigue al puntero.
  * Con movimiento reducido no se anima nada: solo quedan las sombras y el relieve del CSS.
  */
 (() => {
@@ -106,8 +105,6 @@
   }
   document.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !hover.matches || still.matches) return;
-    root.style.setProperty('--fx-lx', `${(event.clientX / innerWidth * 100).toFixed(1)}%`);
-    root.style.setProperty('--fx-ly', `${(event.clientY / innerHeight * 100).toFixed(1)}%`);
     const node = event.target.closest?.(LIT);
     if (node !== lit?.node) {
       unlight();

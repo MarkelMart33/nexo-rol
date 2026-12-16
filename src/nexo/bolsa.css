@@ -1,0 +1,48 @@
+/* NEXO · Bolsa de dados (src/nexo/bolsa.js), con las mismas piezas que la portada: plana, sin sombras. */
+.bolsa{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:12px;background:var(--pt-nogal);color:var(--pt-crema);font:500 14px/1.2 var(--pt-fuente);text-transform:uppercase}
+.bolsa::backdrop{background:#100904c8}
+.bolsa-panel{display:grid;gap:18px;max-height:calc(100dvh - 24px);overflow:auto;padding:24px;border:1px solid var(--pt-corcho);border-radius:12px}
+.bolsa :is(h2,p){margin:0;font-family:inherit;letter-spacing:0}
+.bolsa button{padding:0;border:0;background:none;color:inherit;font:inherit;text-transform:inherit;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bolsa button:focus-visible{outline:2px solid var(--pt-crema);outline-offset:2px}
+.bolsa svg{fill:var(--pt-corteza);stroke:var(--pt-crema);stroke-width:1.3;stroke-linejoin:round}
+.bolsa-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bolsa-head h2{font-size:24px;line-height:1.09;font-weight:500}
+.bolsa-head p,.bolsa-vacia,.bolsa-formula{font-size:15px;line-height:1.33;font-weight:400;text-transform:none;color:#ffedd7c4}
+.bolsa .bolsa-head p{margin-top:8px}
+.bolsa .bolsa-cerrar{flex:none;width:44px;height:44px;margin:-10px -12px 0 0;font-size:26px;font-weight:400;line-height:1}
+.bolsa-dados{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.bolsa-dados li{position:relative}
+.bolsa .bolsa-dado{position:relative;display:grid;justify-items:center;align-content:center;gap:8px;width:100%;min-height:92px;border:1px solid var(--pt-corcho);border-radius:12px;transition:border-color .2s,background .2s}
+.bolsa-dado svg{width:40px;height:40px;transition:transform .45s var(--pt-sale)}
+.bolsa-dado b{font-size:12px;font-weight:500}
+.bolsa-dado:hover:not(:disabled){border-color:var(--pt-madera)}
+.bolsa-dado:hover:not(:disabled) svg{transform:rotate(-16deg) scale(1.08)}
+.bolsa .bolsa-dado.is-picked{border-color:var(--pt-crema)}
+.bolsa-dado:disabled{opacity:.45;cursor:not-allowed}
+.bolsa-cuenta{position:absolute;top:8px;right:9px;font-size:12px}
+.bolsa .bolsa-quitar{position:absolute;left:0;top:0;width:34px;height:34px;font-size:20px;line-height:1}
+.bolsa-quitar[hidden]{display:none}
+.bolsa-mano{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;min-height:68px;padding:12px 0;border-block:1px dashed var(--pt-corcho)}
+.bolsa .bolsa-vacia{margin:auto 0}
+.bolsa .bolsa-chip{position:relative;display:grid;place-items:center;width:44px;height:44px}
+.bolsa-chip svg{width:36px;height:36px}
+.bolsa-chip small{position:absolute;bottom:0;right:0;padding:1px 4px;border-radius:12px;background:var(--pt-crema);color:var(--pt-nogal);font-size:10px;line-height:1.3}
+.bolsa-chip.is-new{animation:bolsa-cae .5s var(--pt-sale)}
+.bolsa-pie{display:grid;gap:14px}
+.bolsa-mod{display:flex;align-items:center;gap:8px}
+.bolsa-mod span{margin-right:auto}
+.bolsa .bolsa-mod button{width:44px;height:44px;border:1px solid var(--pt-corcho);border-radius:50%;font-size:20px}
+.bolsa .bolsa-mod button:hover{border-color:var(--pt-crema)}
+.bolsa-mod output{min-width:48px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
+.bolsa .bolsa-formula{min-height:1.33em;overflow-wrap:anywhere}
+.bolsa-acciones{display:grid;grid-template-columns:auto 1fr;gap:12px}
+.bolsa .bolsa-vaciar{min-height:46px;padding:0 24px;border:1px solid var(--pt-crema);border-radius:22.5px}
+.bolsa .bolsa-tirar{min-height:46px;padding:0 24px;border-radius:36px;background:var(--pt-corteza);transition:background .25s,color .25s}
+.bolsa .bolsa-tirar:hover:not(:disabled){background:var(--pt-crema);color:var(--pt-nogal)}
+.bolsa-tirar:disabled{opacity:.5;cursor:not-allowed}
+@keyframes bolsa-cae{from{opacity:0;transform:translateY(-26px) rotate(-80deg)}}
+@keyframes bolsa-abre{from{opacity:0;transform:translateY(20px)}}
+.bolsa[open]{animation:bolsa-abre .45s var(--pt-sale)}
+@media(max-width:420px){.bolsa-panel{padding:18px 14px}.bolsa .bolsa-dado{min-height:84px}.bolsa-dado svg{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.bolsa,.bolsa *{animation:none!important;transition:none!important}}

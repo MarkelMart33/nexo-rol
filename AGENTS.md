@@ -6,18 +6,18 @@ Escribe en español: la interfaz, los mensajes de commit, los PR y los comentari
 
 ## Qué es
 
-NEXO es una PWA de rol en español, sin framework, sin dependencias de npm y sin paso de compilación. Lo que hay en el repositorio es lo que se publica. Al abrirla aparece una mesa de madera con un objeto por sistema de juego; cada sistema tiene creador de personajes, pestañas Personajes / Campañas / Manual y lanzador de dados 3D. Sin cuenta todo se guarda en el navegador; con cuenta se sincroniza con Supabase.
+NEXO es una PWA de rol en español, sin framework, sin dependencias de npm y sin paso de compilación. Lo que hay en el repositorio es lo que se publica. Al abrirla aparece la portada: un inicio y una pantalla por sistema de juego que se recorren bajando; cada sistema tiene creador de personajes, pestañas Personajes / Campañas / Manual y lanzador de dados 3D. Sin cuenta todo se guarda en el navegador; con cuenta se sincroniza con Supabase.
 
 Sistemas y edición de referencia (no mezcles ediciones):
 
-| Sistema | Carpeta | Objeto de la mesa | Edición |
+| Sistema | Carpeta | Objeto de la portada | Edición |
 | --- | --- | --- | --- |
-| Traveller | `src/traveller/` | PDA | Traveller (comercio, naves, mapa estelar con la API pública de Traveller Map) |
-| Vampiro: La Mascarada | `src/vampiro/` | móvil (noches modernas) y manuscrito (Edad Oscura) | V20 y V20 Dark Ages |
-| Dungeons & Dragons | `src/dnd/` | cuaderno de cuero | 5.5, Manual del Jugador 2024 |
-| El Archivo de las Tormentas | `src/tormentas/` | vinculacaña | Cosmere RPG (Stormlight, 2024) |
-| La llamada de Cthulhu | `src/cthulhu/` | expediente | 7ª edición (Edge) |
-| Pathfinder | `src/pathfinder/` | brújula sobre un mapa | 2ª edición Remaster (Player Core 1 y 2), términos de Devir |
+| Traveller | `src/traveller/` | mundo con anillos y nave | Traveller (comercio, naves, mapa estelar con la API pública de Traveller Map) |
+| Vampiro: La Mascarada | `src/vampiro/` | anj que sangra (noches modernas) y códice (Edad Oscura) | V20 y V20 Dark Ages |
+| Dungeons & Dragons | `src/dnd/` | d20 de resina | 5.5, Manual del Jugador 2024 |
+| El Archivo de las Tormentas | `src/tormentas/` | esfera de luz tormentosa | Cosmere RPG (Stormlight, 2024) |
+| La llamada de Cthulhu | `src/cthulhu/` | ojo con tentáculos | 7ª edición (Edge) |
+| Pathfinder | `src/pathfinder/` | brújula | 2ª edición Remaster (Player Core 1 y 2), términos de Devir |
 
 ## Cómo probarla
 
@@ -30,8 +30,10 @@ Sistemas y edición de referencia (no mezcles ediciones):
 
 - Raíz: `index.html` (entrada, carga todos los scripts en orden), `sw.js` (caché offline), `manifest.webmanifest`, `README.md`, esta guía.
 - `src/nexo/`: lo común.
-  - `terminal-shell.js` + `mesa.css`: la mesa (selector de sistemas) y `window.NEXO_NAV`, que gestiona el botón «atrás» del navegador.
-  - `decor-models.js` / `decor-materials.js`: adornos 3D de la mesa (Three.js). Se fabrican una sola vez y `mount(mesa)` los coloca en cada mesa nueva. Todo lo que tarda va en trozos con `breathe()` y los shaders se preparan con `compileAsync` antes de dibujar: nada de bucles largos ni de esperar a la tarjeta gráfica. La versión plana en CSS solo se ve si no hay 3D (sin la clase `has-decor-model`). `index.html` los precarga junto con `mesa.css`: al subir su `?v=`, súbelo también ahí.
+  - `terminal-shell.js`: crea la portada, dice cómo se abre cada sistema (`launch`) y publica `window.NEXO_NAV`, que gestiona el botón «atrás» del navegador. Se carga después de `bolsa.js` y `portada.js`.
+  - `portada.js` / `portada.css`: la portada (`window.NEXO_PORTADA`): marcado, textos de cada sistema (`SYSTEMS`), menú rápido y medida del desplazamiento. `back()` la deja en la pantalla del sistema del que se vuelve. Mientras está oculta no se hace caso a su desplazamiento, porque el navegador lo pone a cero.
+  - `bolsa.js` / `bolsa.css`: la bolsa de dados de «Dados» (`window.NEXO_BOLSA`).
+  - `portada-3d.js` / `portada-materiales.js`: módulos de Three.js de la portada, un solo lienzo para los siete objetos. `portada.js` da las medidas en `read()` y `portada-3d.js` coloca cada objeto. Cada uno está en `src/<sistema>/*-objeto.js` y exporta `build(materiales)`, que devuelve `{ group, size, update(s) }`; en `s` van el reloj (`t`), la llegada (`in`), la salida (`out`), cuánto tiene de inicio (`hero`), el puntero (`px`, `py`) y `still`. Todo lo que tarda va en trozos con `breathe()` y los shaders se preparan con `compileAsync`: nada de bucles largos. El lienzo es transparente: para sumar luz usa `ADD` de `portada-materiales.js`, nunca `AdditiveBlending`, que deja manchas negras. Si el equipo va justo, la nitidez baja sola por escalones. Sin WebGL (`.sin-3d`) sale el emblema del sistema. Al subir el `?v=` de uno de estos archivos, súbelo también en los `import` de los demás y en los `modulepreload` de `index.html`.
   - `nexo.css`: madera, papel y cuero compartidos; define `--nexo-wood`.
   - `cloud-sync.js`: `window.NEXO_CLOUD`, guardado en la nube de las fichas y campañas de todos los sistemas salvo las partidas de Traveller.
   - `profile.js` / `profile.css`: perfil (cuenta, nombre de usuario, contraseña, accesos a campañas y personajes).
@@ -45,9 +47,9 @@ Sistemas y edición de referencia (no mezcles ediciones):
   - `mundo.js` / `mundo.css`: notas de mundo enlazadas de cada campaña (`window.NEXO_MUNDO`): entradas con tipo y etiquetas, enlaces `[[Nombre]]` entre ellas y lo que de ellas leen los jugadores.
   - `grupo.js` / `grupo.css`: campañas compartidas (`window.NEXO_GRUPO`): código de invitación, grupo, ficha de cada jugador a la vista de quien dirige y tiradas en directo. Es el único módulo que habla con las tablas `shared_*`.
   - `fx.js` / `fx.css`: efectos comunes (sombras, pulsaciones) y la entrada de cada vista, distinta en cada sistema. `fx.css` gana a los CSS de sistema con `.fx` en `<html>`; para ganarle a él se escribe `html.fx .<prefijo> …`.
-  - `escenas.js` / `escenas.css`: escenas vivas (`window.NEXO_ESCENAS`). Pone en la raíz de cada sistema `data-modo` (`portada`, `campanas`, `campana`, `manual` o `ficha`), dibuja detrás del contenido la escena de `src/<sistema>/<sistema>-escena.js`, anima cómo se abre el sistema desde la mesa (`THRESHOLDS`) y une las casillas del inicio de campaña. Una escena se registra con `register(nombre, ({ canvas, host, layer }) => ({ draw(s), resize?, sync?, place?, scale? }))` y su archivo se añade a `FILES`. Por debajo de 960 px va en una banda propia bajo las pestañas (`s.by` es su centro y `s.band` su alto), nunca detrás del texto. En un equipo que no llega a unas 40 imágenes por segundo, las escenas bajan solas el ritmo y la nitidez. Con movimiento reducido se pinta una sola imagen (`s.still`) y no hay umbral; si el navegador no puede dibujarla, se queda el fondo del CSS.
+  - `escenas.js` / `escenas.css`: escenas vivas (`window.NEXO_ESCENAS`). Pone en la raíz de cada sistema `data-modo` (`portada`, `campanas`, `campana`, `manual` o `ficha`), dibuja detrás del contenido la escena de `src/<sistema>/<sistema>-escena.js`, anima cómo se abre el sistema desde la portada (`THRESHOLDS`) y une las casillas del inicio de campaña. Una escena se registra con `register(nombre, ({ canvas, host, layer }) => ({ draw(s), resize?, sync?, place?, scale? }))` y su archivo se añade a `FILES`. Por debajo de 960 px va en una banda propia bajo las pestañas (`s.by` es su centro y `s.band` su alto), nunca detrás del texto. En un equipo que no llega a unas 40 imágenes por segundo, las escenas bajan solas el ritmo y la nitidez. Con movimiento reducido se pinta una sola imagen (`s.still`) y no hay umbral; si el navegador no puede dibujarla, se queda el fondo del CSS.
   - `icons.js`: emblemas SVG de cada sistema (`window.NEXO_ICONS`).
-- `src/<sistema>/`: `<sistema>.js` (creador y fichas), `<sistema>.css`, `<sistema>-mesa.css` (su objeto en la mesa), `<sistema>-manual.js` y `<sistema>-manual-reglas.js` (manual de consulta). D&D y Pathfinder llevan además `<sistema>-progresion.js` con lo que da cada clase en cada nivel (`window.NEXO_DND_PROGRESSION`, `window.NEXO_PF_PROGRESSION`), que se carga antes que el script del sistema. Traveller es distinto: `app.js` es la aplicación de partidas (comercio, cartera, inventario, notas, mapa, hangar…) y gestiona también el inicio de sesión de toda NEXO.
+- `src/<sistema>/`: `<sistema>.js` (creador y fichas), `<sistema>.css`, `<sistema>-objeto.js` (su objeto 3D en la portada), `<sistema>-manual.js` y `<sistema>-manual-reglas.js` (manual de consulta). D&D y Pathfinder llevan además `<sistema>-progresion.js` con lo que da cada clase en cada nivel (`window.NEXO_DND_PROGRESSION`, `window.NEXO_PF_PROGRESSION`), que se carga antes que el script del sistema. Traveller es distinto: `app.js` es la aplicación de partidas (comercio, cartera, inventario, notas, mapa, hangar…) y gestiona también el inicio de sesión de toda NEXO.
 - El aspecto propio de cada sistema (pestañas, tarjetas, títulos e inicio de campaña) está en el bloque «Identidad» del final de su CSS. `NEXO_CTHULHU.sanity()` devuelve la Cordura de la ficha abierta (o `null`): la escena la usa para acercar los tentáculos.
 - `assets/iconos/`, `assets/fondos/`: iconos de la app e imágenes.
 - `supabase/schema.sql` (tablas y políticas RLS) y `supabase/cloud-config.js` (URL y clave publicable del proyecto).
@@ -70,7 +72,7 @@ Sistemas y edición de referencia (no mezcles ediciones):
   - `nexo:saved` (`detail: { game, key }`): lo lanza `cloud-sync.js` cada vez que un sistema guarda su almacén. `grupo.js` lo usa para poner al día la ficha y la campaña compartidas.
   - `nexo:roll` (`detail: { system, result }`): lo lanza `dice.js` con cada tirada. `grupo.js` la envía al grupo si la campaña va en directo.
   - `nexo:group-changed`: lo lanza `grupo.js` cuando cambia a qué campaña van las tiradas o qué ha sido de la última; `dice.js` repinta su ventana.
-- Mientras un sistema está abierto, `<html>` lleva la clase `nexo-<sistema>-open`, y `nexo-system-selected` cuando la mesa está oculta.
+- Mientras un sistema está abierto, `<html>` lleva la clase `nexo-<sistema>-open`, y `nexo-system-selected` cuando la portada está oculta.
 - Cada módulo carga su propio CSS y sus fuentes desde el JS al abrirse (`link.href = './src/…css?v=N'`).
 - Los textos de la interfaz se escriben en el código, en español, con tildes y signos de apertura (¿ ¡). Escapa todo lo que venga del usuario con la función `esc` del módulo antes de meterlo en `innerHTML`.
 
@@ -117,19 +119,19 @@ Sistemas y edición de referencia (no mezcles ediciones):
   - lo que llega de otra cuenta es texto ajeno: la ficha pasa por el `accept` de su sistema antes de pintarse y todo lo demás por `esc`; un enlace solo se pinta si es `http` o `https`;
   - si cambias una tabla o una función `shared_*`, Markel tiene que volver a ejecutar `schema.sql`. Hasta entonces la app avisa de que la nube aún no admite campañas compartidas.
 
-**Mesa y navegación**
-- Cada clic en un objeto de la mesa, o cualquier acción que salga de la mesa, llama a `window.NEXO_NAV.away()` antes de abrir. Dentro de un sistema, cada vista nueva (pestaña, ficha, entrada del manual) se apila con `NEXO_NAV.sub(volver)` y se quita con `NEXO_NAV.drop()`, para que «atrás» recorra las vistas antes de volver a la mesa.
-- La mesa coloca los objetos en filas flex que envuelven (`.mesa-objects` en `src/nexo/mesa.css`): nada de posiciones absolutas que se solapen al cambiar el ancho.
-- La madera es la textura compartida `--nexo-wood` de `src/nexo/nexo.css`. Úsala en lugar de crear otra.
-- El objeto nuevo de un sistema va en `terminal-shell.js` (marcado y `launch`). Su estilo va en `src/<sistema>/<sistema>-mesa.css`, que se carga desde `index.html` (Vampiro lo carga desde `vampire.js`). Los objetos más antiguos (PDA, cuaderno, móvil) tienen su estilo en `mesa.css`.
+**Portada y navegación**
+- Cualquier acción que salga de la portada llama a `window.NEXO_NAV.away()` antes de abrir. Dentro de un sistema, cada vista nueva (pestaña, ficha, entrada del manual) se apila con `NEXO_NAV.sub(volver)` y se quita con `NEXO_NAV.drop()`, para que «atrás» recorra las vistas antes de volver a la portada.
+- Aspecto: fondo nogal, letra crema (nunca blanco ni negro puros), sin sombras, mayúsculas de peso 500 salvo el texto que describe cada sistema, un solo botón relleno por pantalla y naranja solo para la edición del juego. Los colores están en las variables `--pt-*` de `portada.css`. El título de cada sistema va en su propia letra y entra con su propia animación.
+- Un sistema nuevo necesita su entrada en `SYSTEMS` (`portada.js`), su `launch` (`terminal-shell.js`), su objeto y su sitio en `MAKERS`, `HERO` y `MOODS` (`portada-3d.js`), y su letra, su luz y su entrada en `portada.css`.
+- La madera `--nexo-wood` de `src/nexo/nexo.css` es de la pantalla de cuenta y del perfil. Úsala en lugar de crear otra.
 
 **Disposición de pantalla**
 - El botón flotante «Dados» va abajo a la derecha (`.nd-fab` en `dice.css`). No pongas nada fijo en esa esquina.
-- La esquina superior derecha de cada sección es del perfil (la etiqueta de la mesa) y debe quedar libre en todos los apartados.
+- La esquina superior derecha de cada sección es del perfil y debe quedar libre en todos los apartados.
 - Todo debe funcionar en el móvil, con un ancho de 360 px y sin desplazamiento horizontal.
 
 **Movimiento reducido**
-- Con `prefers-reduced-motion: reduce` no hay animaciones: ni en la mesa, ni en los dados (el resultado aparece directamente), ni en las transiciones de los apartados. Cada CSS con animaciones lleva su bloque `@media (prefers-reduced-motion: reduce)`, y el JS lo comprueba con `matchMedia` antes de esperar a una animación.
+- Con `prefers-reduced-motion: reduce` no hay animaciones: ni en la portada, ni en los dados (el resultado aparece directamente), ni en las transiciones de los apartados. Cada CSS con animaciones lleva su bloque `@media (prefers-reduced-motion: reduce)`, y el JS lo comprueba con `matchMedia` antes de esperar a una animación.
 
 **Estilo de cada sistema**
 - Cada sistema tiene su paleta y no se mezclan:
@@ -161,7 +163,7 @@ Sistemas y edición de referencia (no mezcles ediciones):
 1. `node --check` en cada JS tocado.
 2. Subidos `CACHE` en `sw.js` y todos los `?v=` de lo que hayas tocado.
 3. La app abre sin errores en la consola, con y sin movimiento reducido, en escritorio y a 360 px de ancho.
-4. El botón «atrás» del navegador vuelve por las vistas y, al final, a la mesa.
+4. El botón «atrás» del navegador vuelve por las vistas y, al final, a la portada.
 5. La esquina superior derecha queda libre y los dados siguen abajo a la derecha.
 6. Si has tocado un manual, no sale el aviso de enlaces sin entrada.
 7. Si has tocado Supabase, el PR dice si Markel tiene que volver a ejecutar `schema.sql`.
