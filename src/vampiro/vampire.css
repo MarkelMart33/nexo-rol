@@ -14,7 +14,6 @@
 .vtm-main{max-width:1180px;margin:0 auto;padding:56px 24px 80px}
 .vtm-kicker{color:var(--vtm-red-hi);font:11px var(--vtm-serif);letter-spacing:.2em;margin:0}
 .vtm-main h1{font:600 clamp(38px,6vw,64px)/1.05 var(--vtm-serif);letter-spacing:.02em;margin:16px 0}
-.vtm-main h1 em{font-style:normal;color:var(--vtm-red-hi);text-shadow:0 0 30px #b3122e66}
 .vtm-intro{max-width:620px;color:var(--vtm-muted);line-height:1.6;font-size:17px}
 .vtm-actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
 .vtm-button{border:1px solid var(--vtm-red);background:linear-gradient(#5c0816,#3a0510);color:#fbe9ea;padding:12px 18px;font:600 11px var(--vtm-serif);letter-spacing:.14em;cursor:pointer;transition:background .2s,border-color .2s}
@@ -170,7 +169,6 @@ html.nexo-vampire-open,html.nexo-vampire-open body{overflow:hidden}
 .vtm-da .vtm-sigil{border-color:var(--vtm-red);background:#7a0b12;color:#f1d27a;box-shadow:inset 0 0 0 3px #e4cf9f,inset 0 0 0 4px #b08a3c}
 .vtm-da .vtm-main h1{font-size:clamp(40px,6vw,68px);color:#2e1c0e}
 .vtm-da .vtm-main h1:first-letter{float:left;margin:4px 12px 0 0;padding:6px 12px 10px;border:2px solid #b08a3c;background:radial-gradient(circle,#8e1414,#5a0909);color:#f1d27a;font-size:1.25em;line-height:.9;box-shadow:inset 0 0 0 3px #5a0909,inset 0 0 0 4px #c9a24a}
-.vtm-da .vtm-main h1 em{color:var(--vtm-red);text-shadow:none}
 .vtm-da .vtm-kicker,.vtm-da .vtm-field span,.vtm-da .vtm-stats small,.vtm-da .vtm-status,.vtm-da .vtm-brand small,.vtm-da .vtm-badge,.vtm-da .vtm-era-tag{font-family:var(--vtm-serif);font-variant:small-caps;text-transform:lowercase;letter-spacing:.12em}
 .vtm-da .vtm-kicker{font-size:14px;color:var(--vtm-red)}
 .vtm-da .vtm-field span,.vtm-da .vtm-stats small{font-size:14px}
@@ -254,7 +252,6 @@ html.nexo-vampire-open,html.nexo-vampire-open body{overflow:hidden}
 
 /* ───── Rediseño detallado: sangre viva, filos que crecen y códice con oro ───── */
 @keyframes vtm-vein{0%,100%{text-shadow:0 0 22px #b3122e55}50%{text-shadow:0 0 38px #e0213fa8,0 0 6px #ff4b6355}}
-.vtm:not(.vtm-da) .vtm-main h1 em{animation:vtm-vein 6s ease-in-out infinite}
 .vtm-panel:before{transition:width .45s cubic-bezier(.16,.84,.24,1),height .45s cubic-bezier(.16,.84,.24,1),box-shadow .3s}
 .vtm-panel:after{content:'';position:absolute;right:-1px;bottom:-1px;width:28px;height:28px;border-right:2px solid var(--vtm-red);border-bottom:2px solid var(--vtm-red);pointer-events:none;transition:width .45s cubic-bezier(.16,.84,.24,1),height .45s cubic-bezier(.16,.84,.24,1)}
 .vtm-panel:focus-within:before,.vtm-panel:hover:before,.vtm-panel:focus-within:after,.vtm-panel:hover:after{width:64px;height:64px}
@@ -268,4 +265,80 @@ html.nexo-vampire-open,html.nexo-vampire-open body{overflow:hidden}
 .vtm-da .vtm-panel:after{border-color:#c9a24a;border-width:0 3px 3px 0}
 .vtm-da .vtm-panel h2:after{content:'';flex:1;min-width:40px;height:7px;align-self:center;background:linear-gradient(#8e1414,#8e1414) 0 0/100% 1px no-repeat,linear-gradient(#c9a24a,#c9a24a) 0 4px/100% 2px no-repeat}
 .vtm-da .vtm-stats div{background:linear-gradient(170deg,#fbf3dc,#eedfb8);border-color:#c9a24a;box-shadow:inset 0 0 0 2px #fbf3dc,inset 0 0 0 3px #8e141433}
-@media(prefers-reduced-motion:reduce){.vtm-main h1 em{animation:none!important}.vtm-panel:before,.vtm-panel:after,.vtm-dot{transition:none}.vtm-dot:hover,.vtm-dot:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.vtm-panel:before,.vtm-panel:after,.vtm-dot{transition:none}.vtm-dot:hover,.vtm-dot:active{transform:none}}
+
+/* ───── Identidad: noches modernas. Titulares de cartel, sangre y ciudad ───── */
+.vtm:not(.vtm-da){--vtm-display:'Bodoni Moda','Didot','Bodoni MT',Georgia,serif}
+.vtm-top{max-width:none;padding-inline:max(24px,calc(50vw - 616px))}
+.vtm:not(.vtm-da) .vtm-main h1{font:700 clamp(54px,10vw,96px)/.92 var(--vtm-display);letter-spacing:-.025em;text-wrap:balance;text-shadow:0 2px 26px #07040a}
+.vtm:not(.vtm-da) .vtm-intro{margin-top:24px;color:#d3c0ba;text-shadow:0 0 14px #07040a,0 0 14px #07040a}
+.vtm:not(.vtm-da) .vtm-panel h2{font-family:var(--vtm-display);font-weight:700;letter-spacing:0}
+/* Pestañas: solo texto; de la activa cae una gota. */
+.vtm:not(.vtm-da) .ap-tabs{gap:30px;padding:0 2px 20px;border:0;border-radius:0;background:none;box-shadow:none;overflow-y:hidden}
+.vtm:not(.vtm-da) .ap-tab{position:relative;padding:11px 0 9px;border-radius:0;font:500 21px var(--vtm-display);letter-spacing:0;text-transform:none;color:#b9a39d;overflow:visible}
+html.fx .vtm:not(.vtm-da) .ap-tab.is-active{background:none;color:#fff4f0;box-shadow:0 2px 0 var(--vtm-red-hi)}
+.vtm:not(.vtm-da) .ap-tab.is-active::after{content:'';position:absolute;left:68%;top:100%;width:5px;height:18px;border-radius:0 0 5px 5px;background:linear-gradient(var(--vtm-red-hi),#ff4b63);transform-origin:top;animation:vtm-drop .9s cubic-bezier(.5,0,.2,1) backwards}
+@keyframes vtm-drop{from{transform:scaleY(0)}}
+/* Tarjetas: la inicial, enorme, cortada por el borde; al pasar, la sangre sube desde abajo. */
+.vtm:not(.vtm-da) .vtm-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+html.fx .vtm:not(.vtm-da) .vtm-card{position:relative;align-items:flex-end;min-height:172px;padding:20px;border:0;border-left:3px solid var(--vtm-red);overflow:hidden;background:linear-gradient(0deg,#b3122e,#7a0b1d) 0 100%/100% 0 no-repeat,linear-gradient(120deg,#1b0c12f2,#0b0609e6);transition:transform .28s cubic-bezier(.16,.84,.24,1),background-size .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+html.fx .vtm:not(.vtm-da) .vtm-card:is(:hover,:focus-visible){background-size:100% 100%,auto}
+.vtm:not(.vtm-da) .vtm-list :is(.vtm-card-sigil,.ap-camp-mark){position:absolute;right:16px;top:-6px;width:auto;height:auto;border:0;background:none;color:#6d0e20;opacity:1;font:700 168px/1 var(--vtm-display);transition:color .3s,transform .5s cubic-bezier(.16,.84,.24,1)}
+.vtm:not(.vtm-da) .vtm-card:is(:hover,:focus-visible) :is(.vtm-card-sigil,.ap-camp-mark){color:#e0213f;transform:translateX(-10px)}
+.vtm:not(.vtm-da) .vtm-card-copy{position:relative}
+.vtm:not(.vtm-da) .vtm-card-copy b{max-width:78%;font:700 30px/1.02 var(--vtm-display);letter-spacing:-.01em;white-space:normal;text-shadow:0 1px 10px #0b0609}
+.vtm:not(.vtm-da) .vtm-card-copy small{color:#d8c4bd;font-size:16px;text-shadow:0 1px 8px #0b0609}
+.vtm-card-play{display:block;margin-top:6px;color:#f4a3b0;font:italic 500 16px/1.35 var(--vtm-body)}
+.vtm:not(.vtm-da) .vtm-card:is(:hover,:focus-visible) :is(small,.vtm-card-play){color:#fff1ee}
+.vtm:not(.vtm-da) .vtm-list .vtm-badge{position:absolute;left:20px;top:18px;padding:0;border:0;font:500 14px var(--vtm-body);letter-spacing:.04em;color:#c9b3ac}
+.vtm:not(.vtm-da) .vtm-list .vtm-badge.is-done{color:#e3c78c}
+
+/* ───── Identidad: Edad Oscura. Códice con rúbricas y cintas ───── */
+.vtm-da .vtm-main h1{display:flow-root;font-size:clamp(46px,7.4vw,92px);line-height:1;text-wrap:balance}
+.vtm-da .ap-tabs{gap:2px;padding:0;border:0;border-radius:0;background:none}
+html.fx .vtm-da .ap-tabs{box-shadow:none}
+.vtm-da .ap-tab{padding:9px 30px;border-radius:0;font:400 20px var(--vtm-black);letter-spacing:.01em;text-transform:none;color:#4a331d}
+html.fx .vtm-da .ap-tab.is-active{color:#f7e7bd;background:linear-gradient(#a31a1a,#7a1010);box-shadow:none;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%,13px 50%)}
+.vtm-da .vtm-list{grid-template-columns:1fr;gap:0;max-width:700px;border-top:2px solid #8e1414}
+html.fx .vtm-da .vtm-card{gap:20px;min-height:116px;padding:16px 8px;border:0;border-bottom:1px solid #a8834f;background:linear-gradient(90deg,#c9a24a55,transparent) 0 0/0 100% no-repeat;box-shadow:none;transition:background-size .5s cubic-bezier(.16,.84,.24,1)}
+html.fx .vtm-da .vtm-card:is(:hover,:focus-visible){background-size:100% 100%;box-shadow:none}
+.vtm-da .vtm-list :is(.vtm-card-sigil,.ap-camp-mark){flex:none;display:grid;place-items:center;width:84px;height:84px;border:2px solid #5b0c0c;border-radius:0;opacity:1;color:#fbf0c9;font:400 56px/1 var(--vtm-black);text-shadow:0 2px 0 #3b0707;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84' fill='none' stroke='%23d9b65c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 78C6 52 24 54 20 66S2 60 12 48 30 30 14 18 6 6 6 6M78 6c0 26-18 24-14 12s18 6 8 18-18 18-2 30 8 12 8 12M6 6c26 0 24 14 12 12M78 78c-26 0-24-14-12-12'/%3E%3C/svg%3E"),linear-gradient(145deg,#a31a1a,#6d0f0f);box-shadow:inset 0 0 0 3px #c9a24a,inset 0 0 0 4px #5b0c0c}
+.vtm-da .vtm-card:nth-child(even) :is(.vtm-card-sigil,.ap-camp-mark){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84' fill='none' stroke='%23d9b65c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 78C6 52 24 54 20 66S2 60 12 48 30 30 14 18 6 6 6 6M78 6c0 26-18 24-14 12s18 6 8 18-18 18-2 30 8 12 8 12M6 6c26 0 24 14 12 12M78 78c-26 0-24-14-12-12'/%3E%3C/svg%3E"),linear-gradient(145deg,#3b5f92,#223c63)}
+.vtm-da .vtm-card-copy b{font:400 31px/1.05 var(--vtm-black);letter-spacing:0;white-space:normal}
+.vtm-da .vtm-card-copy small{font-size:18px}
+.vtm-da .vtm-card-play{color:#8e1414;font:italic 17px/1.35 var(--vtm-body)}
+.vtm-da .vtm-list .vtm-badge{padding:0;border:0;font-size:15px}
+@media(max-width:560px){
+  .vtm:not(.vtm-da) .ap-tabs{gap:22px}
+  .vtm-da .ap-tab{padding:9px 20px;font-size:18px}
+  .vtm-da .vtm-list :is(.vtm-card-sigil,.ap-camp-mark){width:64px;height:64px;font-size:42px}
+  html.fx .vtm-da .vtm-card{gap:14px;padding:14px 2px}
+  .vtm-da .vtm-card-copy b{font-size:26px}
+  .vtm-da .vtm-list .vtm-badge{display:none}
+}
+@media(prefers-reduced-motion:reduce){.vtm:not(.vtm-da) .vtm-card:hover :is(.vtm-card-sigil,.ap-camp-mark){transform:none}}
+
+/* Inicio de campaña, noches modernas: un cartel con su lista de nombres. */
+.vtm:not(.vtm-da) .ap-home .ap-hero{justify-items:start;padding-top:20px;text-align:left}
+.vtm:not(.vtm-da) .ap-home .ap-hero h1{max-width:11ch;font-size:clamp(58px,11vw,96px)}
+.vtm:not(.vtm-da) .ap-home .ap-hero-mark{display:none}
+.vtm:not(.vtm-da) .ap-hero-premise{color:#d3c0ba;font-size:19px;text-shadow:0 0 12px #07040a}
+.vtm:not(.vtm-da) .ap-home .ap-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:44px}
+html.fx .vtm:not(.vtm-da) .ap-home .ap-tile{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 18px;padding:16px 4px;border:0;border-bottom:1px solid #6d0e20;background:linear-gradient(0deg,#c3172f,#8d0d22) 0 100%/100% 0 no-repeat;box-shadow:none;text-align:left;transition:background-size .32s cubic-bezier(.2,.8,.2,1),padding .32s cubic-bezier(.16,.84,.24,1)}
+html.fx .vtm:not(.vtm-da) .ap-home .ap-tile:is(:hover,:focus-visible){transform:none!important;padding-inline:20px 12px;border-color:#e0213f;background-size:100% 100%;box-shadow:none}
+.vtm:not(.vtm-da) .ap-home .ap-tile::before,.vtm:not(.vtm-da) .ap-home .ap-tile-icon{display:none}
+.vtm:not(.vtm-da) .ap-home .ap-tile b{justify-self:start;font:700 clamp(27px,3.1vw,40px)/1 var(--vtm-display);letter-spacing:-.02em;text-transform:none;overflow:visible}
+.vtm:not(.vtm-da) .ap-home .ap-tile small{color:#d3b9b3;font-size:16px;font-style:italic;text-align:right}
+.vtm:not(.vtm-da) .ap-home .ap-tile:is(:hover,:focus-visible) small{color:#fff1ee}
+/* Edad Oscura: arquería de tablas canónicas, como en los evangeliarios. */
+.vtm-da .ap-home .ap-tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 0;border-bottom:7px double #8e1414}
+html.fx .vtm-da .ap-home .ap-tile{align-content:end;min-height:212px;padding:60px 8px 18px;border:3px solid #a8832f;border-bottom:0;border-radius:50% 50% 0 0/46% 46% 0 0;box-shadow:inset 0 0 0 4px #f6ebcb,inset 0 0 0 6px #8e1414}
+html.fx .vtm-da .ap-home .ap-tile:nth-child(even){box-shadow:inset 0 0 0 4px #f6ebcb,inset 0 0 0 6px #2f4f7d}
+html.fx .vtm-da .ap-home .ap-tile:is(:hover,:focus-visible){background:linear-gradient(170deg,#fff6d8,#f0cf74)}
+.vtm-da .ap-home .ap-tile::before{left:50%!important;top:24px;margin-left:-6px;width:12px;height:12px}
+.vtm-da .ap-home .ap-tile:nth-child(even) .ap-tile-icon{color:#2f4f7d}
+.vtm-da .ap-home .ap-tile b{font:400 23px/1.1 var(--vtm-black);letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere}
+.vtm-da .ap-home .ap-tile small{font-size:15.5px;line-height:1.2}
+@media(max-width:900px){.vtm-da .ap-home .ap-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.vtm:not(.vtm-da) .ap-home .ap-tiles{grid-template-columns:1fr}.vtm-da .ap-home .ap-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.fx .vtm-da .ap-home .ap-tile{min-height:186px}}

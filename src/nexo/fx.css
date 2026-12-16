@@ -122,7 +122,7 @@
 .fx #appHome .app-tile::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 40%,#75e7df1f 50%,transparent 60%);transform:translateY(-100%)}
 .fx #appHome .app-tile:hover::after{animation:fx-scan .9s cubic-bezier(.4,0,.6,1)}
 .fx .workspace-bar{box-shadow:0 12px 20px -18px #75e7dfaa}
-.fx .game-selector h1 em,.fx #gameApp .hero h1 em{text-shadow:0 0 22px #75e7df88}
+.fx #gameApp .hero h1 em{text-shadow:0 0 22px #75e7df88}
 
 /* ───── Perfil: papel y cuero con relieve ───── */
 .fx .prf-panel{box-shadow:var(--fx-e2),var(--fx-top);transition:box-shadow .3s var(--fx-ease)}

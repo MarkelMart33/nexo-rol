@@ -140,6 +140,17 @@ El dispositivo recuerda en `nexo-grupos-v1` las campañas en las que juegas y a 
 
 El selector de sistemas (`src/nexo/terminal-shell.js` y `mesa.css`) es una mesa de madera con un objeto por sistema: una PDA para Traveller, un cuaderno de cuero para D&D, un móvil para Vampiro, un manuscrito para Vampiro: Edad Oscura, una vinculacaña para El Archivo de las Tormentas y un expediente para La llamada de Cthulhu y una brújula de explorador sobre un mapa para Pathfinder. Los objetos llegan a la mesa con una animación, se levantan al pasar por encima (el cuaderno se entreabre, la PDA ilumina la pantalla, el móvil vibra, del expediente asoma una fotografía y la aguja de la brújula da la vuelta hasta el norte) y se acercan al elegirlos. Con «reducir movimiento» activado no hay animaciones. Los emblemas de cada sistema están en `src/nexo/icons.js`. La pantalla de carga, la de cuenta y el perfil comparten la misma madera, papel y cuero (`src/nexo/nexo.css`).
 
+Cada sistema es un lugar distinto (`src/nexo/escenas.js` y un archivo `*-escena.js` por sistema). Se abre a su manera desde la mesa y tiene detrás una escena que se mueve:
+
+- D&D: se abre la tapa del cuaderno y hay un d20 grabado en la página; al tocarlo se tira de verdad y se para en la cara que ha salido.
+- Vampiro: una cortina de sangre descubre la ciudad bajo la luna roja. En Edad Oscura se desenrolla un pergamino y crece una orla iluminada.
+- El Archivo de las Tormentas: cae un rayo sobre la alta tormenta y carga una esfera de luz.
+- La llamada de Cthulhu: se abre un ojo que sigue al puntero. En la ficha, los tentáculos se acercan cuanta menos Cordura queda.
+- Pathfinder: un astrolabio gira sobre las constelaciones.
+- Traveller: se sale del salto junto a un mundo en proyección, con una nave en órbita.
+
+El inicio de cada campaña también cambia: un índice de cuaderno, un cartel, una arquería, diez esferas, un corcho con hilo rojo o las escalas de una ruta. Con «reducir movimiento» activado, las escenas son una imagen fija.
+
 ## Perfil
 
 El botón «Perfil» del selector de sistemas abre `src/nexo/profile.js`. Con cuenta muestra el correo y permite cambiar el nombre de usuario (que se elige al registrarse y es único: dos cuentas no pueden usar el mismo, sin distinguir mayúsculas), cambiar la contraseña y cerrar sesión; sin cuenta ofrece iniciar sesión o crear una. También lista las campañas de Traveller y los personajes de Vampiro, D&D, El Archivo de las Tormentas, La llamada de Cthulhu y Pathfinder, y cada uno se abre directamente desde ahí; al salir del personaje se vuelve al perfil.

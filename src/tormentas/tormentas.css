@@ -1,5 +1,5 @@
 /* NEXO · El Archivo de las Tormentas: noche de alta tormenta, luz tormentosa y latón vorin. */
-.tor{--tor-night:#0a111d;--tor-deep:#111c2e;--tor-slate:#18263c;--tor-panel:#152238;--tor-line:#2d4466;--tor-line-soft:#223652;--tor-text:#e3ecf6;--tor-muted:#9bb0c9;--tor-faint:#6f86a3;--tor-light:#a6e6ff;--tor-light-hi:#dff7ff;--tor-light-dim:#5eb6dd;--tor-brass:#d4b06a;--tor-brass-dim:#9c7c3e;--tor-ruby:#e2566b;--tor-head:'Cinzel','Trajan Pro','Palatino Linotype',Georgia,serif;--tor-body:'Spectral','Palatino Linotype','Book Antiqua',Georgia,serif;
+.tor{--tor-night:#0a111d;--tor-deep:#111c2e;--tor-slate:#18263c;--tor-panel:#152238;--tor-line:#2d4466;--tor-line-soft:#223652;--tor-text:#e3ecf6;--tor-muted:#9bb0c9;--tor-faint:#6f86a3;--tor-light:#a6e6ff;--tor-light-hi:#dff7ff;--tor-light-dim:#5eb6dd;--tor-brass:#d4b06a;--tor-brass-dim:#9c7c3e;--tor-ruby:#e2566b;--tor-head:'Marcellus','Trajan Pro','Palatino Linotype',Georgia,serif;--tor-body:'Spectral','Palatino Linotype','Book Antiqua',Georgia,serif;
   position:fixed;inset:0;z-index:1100;overflow:auto;color:var(--tor-text);font-family:var(--tor-body);font-size:16px;
   background:radial-gradient(ellipse 70% 45% at 75% -5%,#2a4f7a66,transparent 70%),radial-gradient(ellipse 60% 50% at 10% 110%,#1d3b5a55,transparent 70%),linear-gradient(170deg,#0d1726,var(--tor-night) 60%,#070c15)}
 .tor[hidden]{display:none}
@@ -23,7 +23,6 @@ html.nexo-tormentas-open,html.nexo-tormentas-open body{overflow:hidden}
 .tor-main{position:relative;max-width:1180px;margin:0 auto;padding:52px 24px 80px}
 .tor-kicker{margin:0;color:var(--tor-light-dim);font:500 12px var(--tor-head);letter-spacing:.2em}
 .tor-main h1{margin:14px 0;font:700 clamp(36px,6vw,60px)/1.08 var(--tor-head);letter-spacing:.02em}
-.tor-main h1 em{font-style:normal;color:var(--tor-light);text-shadow:0 0 24px #6fc6ec88}
 .tor-intro{max-width:680px;color:var(--tor-muted);line-height:1.6;font-size:18px}
 .tor-actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
 .tor-button{padding:11px 18px;border:1px solid var(--tor-brass);border-radius:2px;background:linear-gradient(#2c5d86,#1b3f62);color:var(--tor-light-hi);font:700 12.5px var(--tor-head);letter-spacing:.12em;cursor:pointer;box-shadow:0 0 0 1px #0b1422 inset,0 0 16px -6px #6fc6ec;transition:box-shadow .25s,transform .1s}
@@ -222,7 +221,6 @@ html.nexo-tormentas-open,html.nexo-tormentas-open body{overflow:hidden}
 @keyframes tor-flash{0%,93%,100%{opacity:0}94%{opacity:.55}95%{opacity:.1}96.5%{opacity:.4}98%{opacity:0}}
 @keyframes tor-shimmer{to{background-position:-200% 0}}
 .tor-storm::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 70% 0,#dff7ff44,transparent 70%);opacity:0;animation:tor-flash 17s linear 4s infinite}
-.tor-main h1 em{background:linear-gradient(100deg,var(--tor-light-dim) 0%,var(--tor-light) 35%,#fff 50%,var(--tor-light) 65%,var(--tor-light-dim) 100%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tor-shimmer 7s linear infinite}
 .tor-panel:before,.tor-panel:after{transition:border-color .3s,box-shadow .3s,width .4s cubic-bezier(.16,.84,.24,1),height .4s cubic-bezier(.16,.84,.24,1)}
 .tor-panel:focus-within:before,.tor-panel:focus-within:after,.tor-panel:hover:before,.tor-panel:hover:after{width:26px;height:26px;border-color:var(--tor-brass);box-shadow:0 0 10px -2px #d4b06a88}
 .tor-panel h2{border-bottom:0;background:linear-gradient(90deg,var(--tor-brass-dim),var(--tor-light-dim) 40%,transparent) 0 100%/100% 1px no-repeat}
@@ -230,4 +228,41 @@ html.nexo-tormentas-open,html.nexo-tormentas-open body{overflow:hidden}
 .tor-stats b{text-shadow:0 0 14px #a6e6ff66}
 .tor-pips i{transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
 .tor-pips i.is-on{box-shadow:0 0 8px #a6e6ffaa}
-@media(prefers-reduced-motion:reduce){.tor-storm::after,.tor-main h1 em{animation:none!important}.tor-main h1 em{background-position:50% 0}.tor-panel:before,.tor-panel:after,.tor-pips i{transition:none}}
+@media(prefers-reduced-motion:reduce){.tor-storm::after{animation:none!important}.tor-panel:before,.tor-panel:after,.tor-pips i{transition:none}}
+
+/* ───── Identidad: piedra tallada, latón y luz tormentosa ───── */
+.tor-top{max-width:none;padding-inline:max(24px,calc(50vw - 616px))}
+.tor-main h1{font:400 clamp(46px,7vw,86px)/1 var(--tor-head);letter-spacing:-.01em;text-wrap:balance;color:#f1f9ff;text-shadow:0 2px 24px #07101c}
+.tor-intro{color:#c9d9ea;text-shadow:0 0 12px #0a111d,0 0 12px #0a111d}
+/* Pestañas: engaste de latón con puntas de gema. */
+html.fx .tor .ap-tabs{gap:0;padding:0 14px;border:0;border-radius:0;background:none;box-shadow:none}
+.tor .ap-tab{margin-left:-11px;padding:12px 32px;border-radius:0;font:400 16px var(--tor-head);letter-spacing:.06em;text-transform:none;color:#c9d9ea;background:linear-gradient(#1c2e49f0,#111c2ef0);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.tor .ap-tab:hover{background:linear-gradient(#2d4466,#18263c)}
+html.fx .tor .ap-tab.is-active{color:#08182a;background:linear-gradient(120deg,#8fd7f5,#eafaff 45%,#8fd7f5);box-shadow:none}
+/* Tarjetas: cada héroe es una esfera; su gema se carga al pasar por encima. */
+.tor-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px}
+html.fx .tor .tor-card{position:relative;gap:20px;min-height:132px;padding:18px 22px 18px 18px;border:0;border-radius:66px 8px 8px 66px;overflow:hidden;background:linear-gradient(90deg,#a6e6ff3d,transparent 70%) 0 0/0 100% no-repeat,linear-gradient(100deg,#1d3050f5,#0f1a2be0);box-shadow:inset 0 0 0 1px #d4b06a88,0 18px 30px -18px #000;transition:transform .28s cubic-bezier(.16,.84,.24,1),background-size .5s cubic-bezier(.16,.84,.24,1),box-shadow .3s}
+html.fx .tor .tor-card:is(:hover,:focus-visible){background-size:100% 100%,auto;box-shadow:inset 0 0 0 1px #f3dca4,0 24px 36px -18px #000}
+.tor-list :is(.tor-card-gem,.ap-camp-mark){flex:none;display:grid;place-items:center;width:96px;height:96px;border:0;border-radius:50%;clip-path:none;opacity:1;color:#06182a;font:400 40px/1 var(--tor-head);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg stroke='%23effbff' stroke-width='.8'%3E%3Cpath d='M17 5h30L40 18H24z' fill='%23d9f5ff'/%3E%3Cpath d='M47 5l15 27H48l-8-14z' fill='%2393d8f5'/%3E%3Cpath d='M62 32L47 59l-7-13 8-14z' fill='%234a9fc9'/%3E%3Cpath d='M47 59H17l7-13h16z' fill='%23357fa9'/%3E%3Cpath d='M17 59L2 32h14l8 14z' fill='%2361b7de'/%3E%3Cpath d='M2 32L17 5l7 13-8 14z' fill='%23b4e8fd'/%3E%3Cpath d='M24 18h16l8 14-8 14H24l-8-14z' fill='%239edcf6'/%3E%3C/g%3E%3C/svg%3E") center/66px no-repeat,radial-gradient(circle,#1d4664 0 46%,#0c1c30 70%,#8cc9e6 99%);
+  box-shadow:0 0 0 2px #0a111d,0 0 0 5px #b48f4e,0 0 0 6px #5f4a22;filter:brightness(.82);transition:filter .5s}
+.tor-card:is(:hover,:focus-visible) :is(.tor-card-gem,.ap-camp-mark){filter:brightness(1.18) drop-shadow(0 0 16px #a6e6ffaa)}
+.tor-card-copy b{font:400 25px/1.1 var(--tor-head);letter-spacing:0;white-space:normal}
+.tor-card-copy small{color:#b4c6dc;font-size:16px}
+.tor-card-play{display:block;margin-top:7px;color:#e6c98c;font:italic 400 16px/1.35 var(--tor-body)}
+.tor-list .tor-badge{position:absolute;right:16px;top:12px;padding:0;border:0;font:400 12.5px var(--tor-head);letter-spacing:.03em;color:#9bb0c9}
+.tor-list .tor-badge.is-done{color:#e6c98c}
+.tor-list .tor-card-copy{padding-top:12px}
+/* El panel deja pasar la tormenta en las portadas, pero nunca bajo un texto largo. */
+@media(max-width:560px){.tor .ap-tab{padding:12px 21px;font-size:15px}.tor-list :is(.tor-card-gem,.ap-camp-mark){width:78px;height:78px;font-size:32px;background-size:54px,auto}html.fx .tor .tor-card{gap:15px;padding:14px}}
+/* Inicio de campaña: diez esferas unidas por hilos de luz, como los Heraldos. */
+.ap-tor .ap-home .ap-hero h1{font-size:clamp(42px,6.6vw,84px)}
+.ap-tor .ap-home .ap-tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 30px;margin-top:40px}
+html.fx .tor .ap-home .ap-tile{align-content:center;aspect-ratio:1;min-height:0;padding:14px;border:0;border-radius:50%;background:radial-gradient(circle at 34% 24%,#dff7ff47,transparent 26%),radial-gradient(circle,#1d3558 0 52%,#0d1829 84%,#4b88a8 100%);box-shadow:0 0 0 3px #0a111d,0 0 0 6px #a98849,0 0 0 7px #4f3d1b,0 20px 30px -14px #000;transition:box-shadow .35s,background .35s,transform .28s cubic-bezier(.16,.84,.24,1)}
+html.fx .tor .ap-home .ap-tile:is(:hover,:focus-visible){background:radial-gradient(circle at 34% 24%,#fff9,transparent 26%),radial-gradient(circle,#4fa7cf 0,#1f5f86 56%,#123a5a 84%,#dff7ff 100%);box-shadow:0 0 0 3px #0a111d,0 0 0 6px #f3dca4,0 0 0 7px #7a612f,0 14px 44px -4px #6fc6eccc}
+.ap-tor .ap-home .ap-tile::before,.ap-tor .ap-home .ap-tile::after{content:none}
+.ap-tor .ap-home .ap-tile b{font:400 17px/1.15 var(--tor-head);letter-spacing:.01em;text-transform:none;color:#f1f9ff;white-space:normal}
+.ap-tor .ap-home .ap-tile small{max-width:13ch;color:#e6c98c;font-size:14px;line-height:1.15}
+.ap-tor .ap-home .ap-tile:is(:hover,:focus-visible) small{color:#fff3d6}
+@media(max-width:900px){.ap-tor .ap-home .ap-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}}
+@media(max-width:620px){.ap-tor .ap-home .ap-tiles{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}.ap-tor .ap-home .ap-tile-icon svg{width:32px;height:32px}}

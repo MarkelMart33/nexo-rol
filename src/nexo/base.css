@@ -30,9 +30,6 @@ html.fx :is(.dnd-status,.vtm-status,.tor-status,.cth-status,.pf-status){font-siz
 /* ───── Hueco al final para que el botón «Dados» no tape lo último ───── */
 html.fx :is(.dnd-main,.vtm-main,.tor-main,.cth-main,.pf-main){padding-bottom:var(--nx-fab-room)}
 
-/* ───── Pestañas: la activa de Vampiro necesita más contraste con el texto claro ───── */
-html.fx .vtm:not(.vtm-da) .ap-vtm .ap-tab.is-active{background:#c3172f}
-
 /* ───── Índice del manual en el móvil: se ve que sigue hacia la derecha ───── */
 html.fx .ap-toc>ul{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:28px}
 @media(min-width:861px){html.fx .ap-toc>ul{-webkit-mask-image:none;mask-image:none;padding-right:0}}

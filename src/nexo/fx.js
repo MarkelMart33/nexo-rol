@@ -1,6 +1,6 @@
 /*
  * NEXO · Efectos comunes de todas las secciones (src/nexo/fx.css pone el aspecto).
- * - Entrada escalonada de cada vista nueva (lista, ficha, pestaña) y aparición al hacer scroll.
+ * - Entrada de cada vista nueva, distinta en cada sistema en las portadas y un fundido corto en las fichas.
  * - Brillo que sigue al puntero e inclinación suave en tarjetas, casillas y botones.
  * - Onda al pulsar y sombra de la cabecera al desplazar la página.
  * - La lámpara de la mesa sigue al puntero.
@@ -21,48 +21,59 @@
   const LIT = [TILT, each('button'), '.nd-fab', '.confirm-button', '.cancel-button', '.small-action', '.nexo-button'].join(',');
   const PRESS = [LIT, '.ap-tab', each('chip'), '.ap-appbar-home'].join(',');
 
-  // ───────────── Entrada de vistas ─────────────
+  // ───────────── Entrada de vistas: cada sistema trae sus piezas a su manera ─────────────
   const EASE = 'cubic-bezier(.16,.84,.24,1)';
   const seen = new WeakMap();
-  let reveal = null;
+  const prefixOf = host => host.matches('.vtm-da') ? 'da' : PREFIXES.find(p => host.classList.contains(p));
+  // Sin fotograma final, la pieza acaba en su postura de reposo (las tarjetas de D&D están algo torcidas).
+  const ENTRANCES = {
+    // Una hoja que gira desde el lomo del cuaderno.
+    dnd: () => [{ opacity: 0, transformOrigin: 'left center', transform: 'perspective(1200px) rotateY(-58deg)' }, { opacity: 1, transformOrigin: 'left center', offset: .5 }, { transformOrigin: 'left center' }],
+    // Cae como una gota: se descubre de arriba abajo.
+    vtm: () => [{ clipPath: 'inset(0 -10% 100% -10%)', transform: 'translateY(-18px)' }, { clipPath: 'inset(0 -10% -40% -10%)' }],
+    // Un pergamino que se desenrolla.
+    da: () => [{ clipPath: 'inset(-10% 100% -20% 0)' }, { clipPath: 'inset(-10% -10% -20% 0)' }],
+    // La luz tormentosa la enciende.
+    tor: () => [{ opacity: 0, filter: 'brightness(4) saturate(.3)' }, { opacity: 1, filter: 'brightness(2.2)', offset: .25 }, { filter: 'brightness(1)' }],
+    // Un papel que cae sobre la mesa.
+    cth: n => [{ opacity: 0, transform: `translate(${n % 2 ? 34 : -28}px,-70px) rotate(${n % 2 ? 9 : -7}deg) scale(1.14)` }, { opacity: 1, offset: .45 }, {}],
+    // Una carta de navegación que se despliega.
+    pf: () => [{ opacity: 0, transformOrigin: 'center top', transform: 'perspective(1000px) rotateX(-82deg)' }, { opacity: 1, transformOrigin: 'center top', offset: .4 }, { transformOrigin: 'center top' }]
+  };
+  const TITLES = {
+    dnd: ['inset(-20% 100% -20% 0)', 1000, 'cubic-bezier(.5,.1,.3,1)'],
+    vtm: ['inset(-20% 0 120% 0)', 900, 'cubic-bezier(.6,0,.2,1)'],
+    da: ['inset(-20% 100% -20% 0)', 1200, 'cubic-bezier(.5,.1,.3,1)'],
+    tor: null,
+    // Letra a letra, como la máquina de escribir.
+    cth: ['inset(-20% 100% -20% 0)', 900, 'steps(18)'],
+    pf: ['inset(-20% 50% -20% 50%)', 900, 'cubic-bezier(.5,0,.2,1)']
+  };
   function signature(host) {
     const tab = host.querySelector('.ap-tab.is-active')?.dataset.apTab || '';
     const sheet = host.querySelector(each('editor-head')) ? 'ficha' : '';
     const tool = host.querySelector('.ap-appbar-copy b')?.textContent || (host.querySelector('.ap-hero') ? 'inicio' : '');
     return `${tab}|${sheet}|${tool}`;
   }
-  function rise(node, delay) {
-    node.animate([
-      { opacity: 0, transform: 'translateY(22px) scale(.985)', filter: 'blur(3px)' },
-      { opacity: 1, transform: 'none', filter: 'none' }
-    ], { duration: 560, delay, easing: EASE, fill: 'backwards' });
-  }
-  function enter(host) {
-    reveal?.disconnect();
-    reveal = null;
+  function enter(host, sign) {
     if (still.matches) return;
+    const name = prefixOf(host);
+    // En una ficha o una herramienta se viene a trabajar: solo un fundido corto.
+    const quick = sign.includes('ficha') || (sign.split('|')[2] && !sign.endsWith('inicio')) || sign.startsWith('manual');
     const limit = host.clientHeight || innerHeight;
-    const later = [];
     let n = 0;
     host.querySelectorAll(PIECES).forEach(node => {
-      // Las piezas anidadas entran con su contenedor.
-      if (node.parentElement?.closest(PIECES)) return;
-      const top = node.getBoundingClientRect().top;
-      if (top < limit) rise(node, Math.min(n++, 9) * 60);
-      else later.push(node);
+      // Las piezas anidadas entran con su contenedor, y lo que queda fuera de la pantalla ya está puesto.
+      if (node.parentElement?.closest(PIECES) || node.getBoundingClientRect().top > limit) return;
+      const i = Math.min(n++, 9);
+      if (quick) node.animate([{ opacity: 0, transform: 'translateY(8px)' }, {}], { duration: 220, delay: i * 20, easing: EASE, fill: 'backwards' });
+      else node.animate(ENTRANCES[name](i), { duration: 680, delay: 120 + i * 70, easing: EASE, fill: 'backwards' });
     });
     const title = host.querySelector('h1');
-    title?.animate([
-      { opacity: 0, letterSpacing: '.14em', filter: 'blur(8px)' },
-      { opacity: 1, filter: 'none' }
-    ], { duration: 700, easing: EASE });
-    if (!later.length || !('IntersectionObserver' in window)) return;
-    reveal = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      reveal?.unobserve(entry.target);
-      rise(entry.target, 0);
-    }), { root: host, rootMargin: '0px 0px -8% 0px' });
-    later.forEach(node => reveal.observe(node));
+    if (quick || !title) return;
+    const wipe = TITLES[name];
+    if (wipe) title.animate([{ clipPath: wipe[0] }, { clipPath: 'inset(-20% 0 -20% 0)' }], { duration: wipe[1], easing: wipe[2] });
+    else title.animate(ENTRANCES.tor(), { duration: 900, easing: 'linear' });
   }
   function watch(host) {
     if (seen.has(host)) return;
@@ -72,7 +83,7 @@
       const now = signature(host);
       if (now === seen.get(host)) return;
       seen.set(host, now);
-      enter(host);
+      enter(host, now);
     };
     // Las pestañas y herramientas cambian dentro de la página sin tocar los hijos directos.
     new MutationObserver(check).observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });

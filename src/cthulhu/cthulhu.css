@@ -24,7 +24,6 @@ html.nexo-cthulhu-open,html.nexo-cthulhu-open body{overflow:hidden}
 .cth-main{position:relative;max-width:1180px;margin:0 auto;padding:52px 24px 80px}
 .cth-kicker{margin:0;color:var(--cth-glow-dim);font:400 12.5px var(--cth-type);letter-spacing:.18em}
 .cth-main h1{margin:14px 0;font:400 clamp(38px,6vw,62px)/1.05 var(--cth-fell);letter-spacing:.02em;color:var(--cth-paper)}
-.cth-main h1 em{font-style:normal;color:var(--cth-glow);text-shadow:0 0 26px #7fd1a866}
 .cth-intro{max-width:700px;color:var(--cth-mist);line-height:1.55;font-size:20px}
 .cth-quote{margin:42px 0 0;color:#4f6f66;font:italic 500 18px var(--cth-serif);text-align:center;letter-spacing:.04em}
 .cth-actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
@@ -223,8 +222,6 @@ html.nexo-cthulhu-open,html.nexo-cthulhu-open body{overflow:hidden}
 @media (pointer:coarse){.cth-tick{width:24px;height:24px}}
 
 /* ───── Rediseño detallado: hojas sueltas, tinta que tiembla y fichas de archivo ───── */
-@keyframes cth-flicker{0%,100%{opacity:1;text-shadow:0 0 26px #7fd1a866}47%{opacity:1}48%{opacity:.55;text-shadow:0 0 8px #7fd1a833}49%{opacity:1}51%{opacity:.8}52%{opacity:1;text-shadow:0 0 34px #7fd1a899}}
-.cth-main h1 em{animation:cth-flicker 9s steps(1,end) infinite}
 .cth-panel{transition:transform .5s cubic-bezier(.16,.84,.24,1),box-shadow .4s}
 .cth-panel:nth-of-type(odd){transform:rotate(-.35deg)}
 .cth-panel:nth-of-type(even){transform:rotate(.3deg)}
@@ -232,4 +229,47 @@ html.nexo-cthulhu-open,html.nexo-cthulhu-open body{overflow:hidden}
 .cth-panel h2{border-bottom:0;background:repeating-linear-gradient(90deg,var(--cth-ink-soft) 0 6px,transparent 6px 9px) 0 100%/100% 1.5px no-repeat}
 .cth-stats div{background:linear-gradient(#fffaf040,#fffaf040),repeating-linear-gradient(transparent 0 19px,#8e2a1c22 19px 20px);box-shadow:0 3px 6px -3px #5f513b88,inset 0 1px 0 #fff8}
 .cth-chip.is-on{box-shadow:inset 0 0 0 1px #3f5f3a55,0 2px 4px -2px #000a}
-@media(prefers-reduced-motion:reduce){.cth-main h1 em{animation:none!important}.cth-panel{transition:none}}
+@media(prefers-reduced-motion:reduce){.cth-panel{transition:none}}
+
+/* ───── Identidad: mesa de investigación, años veinte. Carpetas, fotos con clip y sellos ───── */
+.cth-top{max-width:none;padding-inline:max(24px,calc(50vw - 616px))}
+.cth-main h1{font:400 clamp(44px,6.6vw,84px)/1 var(--cth-type);letter-spacing:-.045em;text-wrap:balance;text-shadow:.6px 0 0 #ebe0c499,0 0 22px #070d0c}
+.cth-intro{color:#c8dad0;font-weight:500;text-shadow:0 0 12px #070d0c,0 0 12px #070d0c}
+/* Pestañas: solapas de archivador. */
+html.fx .cth .ap-tabs{gap:0;padding:0;border:0;border-radius:0;background:none;box-shadow:0 3px 0 #c4a96f}
+.cth .ap-tab{margin-right:-9px;padding:11px 30px 8px;border-radius:0;font:400 15px var(--cth-type);letter-spacing:0;text-transform:none;color:#1d170e;background:linear-gradient(#ab9663,#9a8452);clip-path:polygon(0 100%,14px 0,calc(100% - 14px) 0,100% 100%);transition:background .2s,padding .22s cubic-bezier(.16,.84,.24,1)}
+.cth .ap-tab:hover{color:#1d170e;background:linear-gradient(#bba26a,#a18a56)}
+.cth .ap-tab:last-child{margin-right:0}
+html.fx .cth .ap-tabs .ap-tab.is-active{z-index:1;padding-bottom:13px;color:#2b241a;background:linear-gradient(#e2cd9b,#c4a96f);box-shadow:none}
+/* Tarjetas: carpeta con la foto del investigador sujeta con un clip y el sello encima. */
+.cth-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:34px 22px;padding-top:24px}
+html.fx .cth .cth-card{align-items:flex-start;gap:18px;min-height:156px;padding:22px 18px 18px;border-radius:0 5px 3px 3px}
+html.fx .cth .cth-card::before{content:'';flex:none;width:88px;height:112px;border:6px solid #f3ead3;border-bottom-width:14px;box-shadow:0 5px 9px -3px #000b;transform:rotate(-3deg);transition:transform .35s cubic-bezier(.16,.84,.24,1);
+  background:radial-gradient(ellipse 25% 23% at 50% 36%,#15130e 0 97%,transparent),radial-gradient(ellipse 41% 8% at 50% 27%,#15130e 0 97%,transparent),linear-gradient(#15130e,#15130e) 50% 10%/37% 18% no-repeat,radial-gradient(ellipse 52% 36% at 50% 101%,#15130e 0 98%,transparent),radial-gradient(circle at 70% 18%,#b5a57e,#5f553d 78%)}
+html.fx .cth .cth-card:hover::before{transform:rotate(1.5deg) translateY(-3px)}
+html.fx .cth .cth-card::after{content:'';position:absolute;left:54px;top:8px;width:13px;height:36px;border:2.5px solid #7e8583;border-top-color:#d3d9d6;border-radius:8px;box-shadow:1px 2px 1px #0005;pointer-events:none}
+.cth-list .cth-card-tab{top:-19px;padding:5px 24px 3px 14px;font-size:13px;letter-spacing:.02em;color:#4a3d28;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%);border-radius:5px 0 0}
+.cth-card-copy b{font-size:22px;line-height:1.15;letter-spacing:-.03em;white-space:normal}
+.cth-card-copy small{color:#4a3d28;font-size:17.5px;font-weight:500;line-height:1.25}
+.cth-card-play{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed #7c6740;color:#742015;font:400 13.5px/1.45 var(--cth-type);letter-spacing:-.02em}
+.cth-list .cth-stamp{position:absolute;right:10px;bottom:10px;padding:4px 9px 2px;border-width:2.5px;font-size:13px;letter-spacing:.02em;mix-blend-mode:multiply;transform:rotate(-9deg)}
+.cth-list .cth-card:has(.cth-stamp) .cth-card-copy{padding-bottom:28px}
+.cth-list .ap-camp-mark{position:absolute;right:12px;top:12px;width:46px;height:46px;border:3px double #8e2a1c;color:#8e2a1c;opacity:.9;font:400 22px var(--cth-type);transform:rotate(-8deg)}
+.cth-list .ap-camp-card .cth-card-copy{padding-right:52px}
+@media(max-width:560px){.cth .ap-tab{padding-inline:21px;font-size:14px}html.fx .cth .cth-card{gap:14px;padding-inline:14px}html.fx .cth .cth-card::before{width:72px;height:94px}html.fx .cth .cth-card::after{left:44px}}
+@media(prefers-reduced-motion:reduce){html.fx .cth .cth-card:hover::before{transform:rotate(-3deg)}}
+/* Inicio de campaña: el corcho de la investigación. Papeles torcidos, chinchetas e hilo rojo (escenas.js). */
+.ap-cth .ap-home .ap-hero h1{font-size:clamp(40px,6vw,76px)}
+.ap-cth .ap-home .ap-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 30px;margin-top:44px;padding-top:0}
+html.fx .cth .ap-home .ap-tile{min-height:158px;padding:34px 12px 16px;border-radius:1px;background:var(--cth-grain),linear-gradient(170deg,#efe4c8,#d9c79d);background-blend-mode:multiply,normal;rotate:-1.6deg}
+html.fx .cth .ap-home .ap-tile:nth-child(3n+2){rotate:1.9deg;translate:0 9px;background:var(--cth-grain),linear-gradient(170deg,#dcc592,#c4a96f)}
+html.fx .cth .ap-home .ap-tile:nth-child(3n){rotate:-.6deg;translate:0 -6px}
+html.fx .cth .ap-home .ap-tile:nth-child(5n+4){rotate:2.6deg}
+.ap-cth .ap-home .ap-tile::before{content:none}
+.ap-cth .ap-home .ap-tile b{font-size:17px;letter-spacing:-.02em;text-transform:none;white-space:normal}
+.ap-cth .ap-home .ap-tile small{color:#4a3d28;font-size:16px;font-weight:500}
+/* Las campañas no llevan foto: solo el sello con su inicial. */
+html.fx .cth .ap-camp-card{align-items:center;min-height:112px;background-image:var(--cth-grain),linear-gradient(170deg,#efe4c8,#d9c79d)}
+html.fx .cth .ap-camp-card::before,html.fx .cth .ap-camp-card::after{content:none}
+@media(max-width:900px){.ap-cth .ap-home .ap-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.ap-cth .ap-home .ap-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}}

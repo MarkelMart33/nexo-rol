@@ -1,0 +1,74 @@
+/*
+ * NEXO · Escenas vivas (src/nexo/escenas.js). La capa va detrás del contenido y nunca recibe el puntero.
+ * data-modo en la raíz de cada sistema dice cuánto se nota: entera en portada y campañas, en penumbra en lo demás.
+ */
+.esc{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;transition:opacity .6s ease}
+.esc canvas{display:block;width:100%;height:100%}
+.esc:is([data-modo=campana],[data-modo=manual]){opacity:.5}
+.esc[data-modo=ficha]{opacity:.6}
+/* El contenido queda por encima; los fondos antiguos sobran cuando hay escena. */
+html.fx .esc-on>:is(.vtm-main,.tor-main,.cth-main,.pf-main){position:relative}
+.esc-on>:is(.tor-storm,.cth-fog,.pf-stars){display:none}
+
+/* La portada deja libre el lado derecho para la escena. */
+@media(min-width:960px){
+  .esc-on:not(.dnd)[data-modo=portada] :is(.vtm-intro,.tor-intro,.cth-intro,.pf-intro){max-width:min(52%,560px)}
+  .esc-on:not(.dnd)[data-modo=portada] :is(.vtm-actions,.tor-actions,.cth-actions,.pf-actions){max-width:64%}
+  .esc-on:not(.dnd)[data-modo=portada] :is(.vtm-main,.tor-main,.cth-main,.pf-main) h1{max-width:min(62%,760px)}
+}
+
+/* ───── D&D: el grabado va impreso en la página ───── */
+.esc-dnd{position:absolute;inset:0 0 auto auto;width:46%;height:520px;mix-blend-mode:multiply}
+.esc-dnd:not([data-modo=portada],[data-modo=campanas]){display:none}
+.esc-d20{position:absolute;z-index:1;right:12%;top:96px;width:22%;min-width:120px;aspect-ratio:1;border:0;border-radius:50%;background:none;cursor:pointer}
+html.fx .dnd .esc-d20:focus-visible{outline:2px solid #8a5a0b;outline-offset:6px}
+.dnd:not([data-modo=portada],[data-modo=campanas]) .esc-d20{display:none}
+
+/* ───── Edad Oscura: la orla va en el margen ───── */
+.esc-da:not([data-modo=portada],[data-modo=campanas]){opacity:.28}
+
+/* ───── Inicio de campaña: hilo, ruta o luz entre las casillas ───── */
+.ap-tiles{position:relative}
+.esc-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.esc-links path{fill:none;stroke-linecap:round;stroke-dasharray:1;animation:esc-trace 1.8s cubic-bezier(.45,0,.2,1) .25s backwards}
+.esc-links circle{animation:esc-pin .35s cubic-bezier(.2,.9,.3,1.2) calc(.3s + var(--i)*.14s) backwards;transform-box:fill-box;transform-origin:center}
+.esc-links-cth{z-index:2}
+.esc-links-cth .esc-links-shade{stroke:#0007;stroke-width:2.4;transform:translate(1px,5px)}
+.esc-links-cth .esc-links-line{stroke:#b3271c;stroke-width:1.7}
+.esc-links-cth circle{fill:#d8432f;stroke:#5c120b;stroke-width:1.2;filter:drop-shadow(1px 4px 1px #0008)}
+.esc-links:is(.esc-links-pf,.esc-links-tor){z-index:-1}
+.ap-tiles:has(.esc-links-pf,.esc-links-tor){isolation:isolate}
+.esc-links-pf .esc-links-shade{stroke:#0000}
+.esc-links-pf .esc-links-line{stroke:#e0b65a;stroke-width:2;opacity:.75}
+.esc-links-pf circle{fill:#e0b65a}
+.esc-links-tor .esc-links-shade{stroke:#6fc6ec;stroke-width:9;opacity:.22}
+.esc-links-tor .esc-links-line{stroke:#dff7ff;stroke-width:1.6;opacity:.85}
+.esc-links-tor circle{fill:#dff7ff}
+@keyframes esc-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes esc-pin{from{transform:scale(0)}}
+
+/* ───── Umbrales: cómo se abre cada sistema ───── */
+.esc-umbral{position:fixed;inset:0;z-index:60;pointer-events:none}
+.esc-umbral svg{position:absolute;inset:0;width:100%;height:100%}
+.esc-umbral-vtm{inset:-100% 0 auto;height:200%}
+.esc-umbral-vtm path{fill:#8d0d22}
+.esc-umbral-da i{position:absolute;top:-2%;left:calc(50% - 17px);width:34px;height:104%;border-radius:17px;background:linear-gradient(90deg,#b98f52,#f7e7bd 38%,#d9bd83 62%,#8a6433);box-shadow:0 12px 26px #3b2412aa}
+.esc-umbral-tor{background:#dff4ff2b}
+.esc-umbral-tor path{fill:none;stroke:#f2fcff;stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 14px #a6e6ff) drop-shadow(0 0 40px #5eb6dd)}
+.esc-umbral-pf i{position:absolute;left:72%;top:42%;width:150vmax;height:150vmax;margin:-75vmax;border:2px solid #f0cf8a;border-radius:50%;background:repeating-conic-gradient(from 0deg,#e0b65a22 0 1deg,transparent 1deg 15deg)}
+.esc-tapa{position:absolute;inset:0;z-index:20;display:grid;place-items:center;border-radius:6px 16px 16px 6px;background:radial-gradient(ellipse at 35% 20%,#84482a,#6e3a1d 45%,#3e1f0e 100%);box-shadow:inset 0 0 0 9px #4a2410,inset 0 0 0 10px #c79a4a88;transform-origin:left center;backface-visibility:hidden;pointer-events:none}
+.esc-tapa span{width:min(26vw,190px);color:#d6a95a;filter:drop-shadow(0 2px 0 #2d0e05)}
+.esc-tapa svg{display:block;width:100%;height:auto}
+
+@media(max-width:959px){
+  /* Banda de la escena (BAND en escenas.js): nada de texto por encima del dibujo. */
+  .esc-on:not(.dnd):is([data-modo=portada],[data-modo=campanas]) :is(.vtm-main,.tor-main,.cth-main,.pf-main) h1{margin-top:204px}
+  .esc-da:not([data-modo=portada],[data-modo=campanas]){display:none}
+  .esc-dnd{inset:74px 0 auto;width:100%;height:236px}
+  .esc-d20{top:100px;left:calc(50% - 80px);right:auto;width:160px}
+  .esc-on.dnd:is([data-modo=portada],[data-modo=campanas]) .dnd-page h1{margin-top:252px}
+}
+@media(prefers-reduced-motion:reduce){
+  .esc{transition:none}
+  .esc-links path,.esc-links circle{animation:none}
+}

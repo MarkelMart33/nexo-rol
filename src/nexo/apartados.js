@@ -320,7 +320,7 @@
         const people = c.characterIds.length;
         return `<button class="${p}-card ap-camp-card" data-ap-campaign="${esc(c.id)}"><span class="ap-camp-mark" aria-hidden="true">${esc((c.name || '?').trim().charAt(0).toUpperCase() || '?')}</span><span class="${p}-card-copy"><b>${esc(c.name || 'Campaña sin nombre')}</b><small>${people} ${people === 1 ? words.character : words.characters} · ${sessions} ${sessions === 1 ? 'sesión' : 'sesiones'}${c.master ? ` · Narra ${esc(c.master)}` : ''}${c.shared ? ' · Compartida' : ''}</small></span></button>`;
       }).join('') : joined.length ? '' : `<div class="${p}-empty"><span aria-hidden="true">✎</span><b>Aún no hay campañas</b><small>Crea una para reunir a tus ${words.characters}, apuntar cada sesión y guardar las notas de la mesa.</small></div>`;
-      view.innerHTML = `<p class="${p}-kicker">CAMPAÑAS</p><h1>${esc(words.campaigns)}</h1><p class="${p}-intro">Cada campaña reúne a los ${words.characters} que juegan en ella, un diario de sesiones y las notas de la mesa. Se guardan en este dispositivo y, con cuenta, en la nube.</p>
+      view.innerHTML = `<h1>${esc(words.campaigns)}</h1><p class="${p}-intro">Cada campaña reúne a los ${words.characters} que juegan en ella, un diario de sesiones y las notas de la mesa. Se guardan en este dispositivo y, con cuenta, en la nube.</p>
         <div class="${p}-actions"><button class="${p}-button" data-ap-new>＋ ${esc(words.newCampaign)}</button>${grupo() ? `<button type="button" class="${p}-button ghost" data-ap-join aria-expanded="false">UNIRSE CON UN CÓDIGO</button>` : ''}</div>
         ${flash ? `<p class="${p}-note ap-flash" role="status">${esc(flash)}</p>` : ''}<div class="ap-join-box" data-ap-join-box hidden></div><div class="${p}-list ap-camp-list">${cards}</div>
         ${joined.length ? `<p class="${p}-kicker ap-joined-title">CAMPAÑAS EN LAS QUE JUEGAS</p><div class="${p}-list ap-camp-list">${joined.map(g => `<button class="${p}-card ap-camp-card" data-ap-shared="${esc(g.id)}"><span class="ap-camp-mark" aria-hidden="true">${esc((g.name || '?').trim().charAt(0).toUpperCase() || '?')}</span><span class="${p}-card-copy"><b>${esc(g.name || 'Campaña sin nombre')}</b><small>${g.info?.master || g.owner_name ? `Narra ${esc(g.info?.master || g.owner_name)}` : 'Campaña compartida'} · ${g.sheet_name ? `Juegas con ${esc(g.sheet_name)}` : 'Aún sin personaje'}</small></span></button>`).join('')}</div>` : ''}`;
@@ -415,7 +415,7 @@
           <footer class="ap-statusbar"><span>${esc(label)}</span><span data-save-status>Los cambios se guardan solos</span></footer>${confirmBox}`;
       } else {
         view.innerHTML = `<div class="ap-home"><div class="ap-head-row"><button class="${p}-button ghost" data-ap-back>← ${esc(words.campaigns.toLocaleUpperCase('es'))}</button></div>
-          <header class="ap-hero"><span class="ap-hero-mark" aria-hidden="true">${esc(name.trim().charAt(0).toUpperCase() || '?')}</span><p class="${p}-kicker">CAMPAÑA${c.master ? ` · NARRA ${esc(c.master.toLocaleUpperCase('es'))}` : ''}</p><h1>${esc(name)}</h1>${c.premise.trim() ? `<p class="ap-hero-premise">${esc(c.premise.trim())}</p>` : ''}</header>
+          <header class="ap-hero"><span class="ap-hero-mark" aria-hidden="true">${esc(name.trim().charAt(0).toUpperCase() || '?')}</span><h1>${esc(name)}</h1>${c.master ? `<p class="ap-hero-master">Narra ${esc(c.master)}</p>` : ''}${c.premise.trim() ? `<p class="ap-hero-premise">${esc(c.premise.trim())}</p>` : ''}</header>
           <nav class="ap-tiles" aria-label="Herramientas de la campaña">${tools.map(([tid, label, detail], n) => `<button type="button" class="ap-tile" data-ap-tool="${tid}" style="--i:${n}"><span class="ap-tile-icon">${ICONS[tid]}</span><b>${esc(label)}</b><small>${esc(detail)}</small></button>`).join('')}</nav></div>`;
       }
 
@@ -547,7 +547,7 @@
     function renderManual(view, st) {
       const bk = getBook();
       if (!bk.chapters.length) {
-        view.innerHTML = `<p class="${p}-kicker">MANUAL</p><h1>${esc(bk.title)}</h1><div class="${p}-empty"><span aria-hidden="true">📖</span><b>El manual aún está en blanco</b><small>Pronto llegarán sus capítulos.</small></div>`;
+        view.innerHTML = `<h1>${esc(bk.title)}</h1><div class="${p}-empty"><span aria-hidden="true">📖</span><b>El manual aún está en blanco</b><small>Pronto llegarán sus capítulos.</small></div>`;
         return;
       }
       const chapter = st.chapter ? bk.chapters.find(ch => ch.id === st.chapter) : null;
@@ -581,7 +581,7 @@
           <ol class="ap-chapters">${bk.chapters.map((ch, n) => `<li><button type="button" data-ap-chapter="${esc(ch.id)}"><span class="ap-num">${n + 1}</span><span><b>${esc(ch.title)}</b><small>${ch.entries.length} ${ch.entries.length === 1 ? 'entrada' : 'entradas'}${ch.intro ? ` · ${esc(plain(ch.intro).split(/(?<=\.)\s/)[0])}` : ''}</small></span></button></li>`).join('')}</ol>
           <p class="ap-foot">${total} entradas. Cada una explica la idea en la historia (narrativa) y cómo se juega (mecánica); los términos subrayados llevan a su propia entrada.${bk.note ? ` ${esc(bk.note)}` : ''}</p>`;
       }
-      view.innerHTML = `<p class="${p}-kicker">MANUAL</p><div class="ap-search"><span aria-hidden="true">⌕</span><input type="search" data-ap-q placeholder="Buscar en el manual…" value="${esc(st.q || '')}" aria-label="Buscar en el manual" autocomplete="off"></div>
+      view.innerHTML = `<div class="ap-search"><span aria-hidden="true">⌕</span><input type="search" data-ap-q placeholder="Buscar en el manual…" value="${esc(st.q || '')}" aria-label="Buscar en el manual" autocomplete="off"></div>
         <div class="ap-manual"><nav class="ap-toc" aria-label="Capítulos"><ul>${toc}</ul></nav><div class="${p}-panel ap-page">${body}</div></div>`;
 
       const input = view.querySelector('[data-ap-q]');
