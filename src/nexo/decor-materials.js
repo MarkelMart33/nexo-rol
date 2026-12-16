@@ -6,6 +6,14 @@ const clamp = n => Math.max(0, Math.min(1, n));
 const mix = (a, b, weight) => a + (b - a) * weight;
 const smooth = n => n * n * (3 - 2 * n);
 
+// Reparte el trabajo en trozos de unos milisegundos para que la página siga respondiendo mientras se fabrican.
+let slice = 0;
+export async function breathe(now = false) {
+  if (!now && performance.now() - slice < 10) return;
+  await (globalThis.scheduler?.yield ? scheduler.yield() : new Promise(resolve => setTimeout(resolve)));
+  slice = performance.now();
+}
+
 export function randomSequence(seed) {
   return () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -35,7 +43,7 @@ export function canvasTexture(size, paint, colorSpace = THREE.SRGBColorSpace) {
   return texture;
 }
 
-function surfaceMaps(renderer, surface, size) {
+async function surfaceMaps(renderer, surface, size) {
   const canvases = Array.from({ length: 3 }, () => {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = size;
@@ -49,6 +57,7 @@ function surfaceMaps(renderer, surface, size) {
   ]);
   const sample = [0, 0, 0];
   for (let y = 0; y < size; y++) {
+    if (!(y & 15)) await breathe();
     for (let x = 0; x < size; x++) {
       surface.sample(x / size, y / size, sample);
       const [tone, height, roughness] = sample;
@@ -74,7 +83,7 @@ function surfaceMaps(renderer, surface, size) {
   return { map: textures[0], bumpMap: textures[1], roughnessMap: textures[2] };
 }
 
-export function makeMaterials(renderer) {
+export async function makeMaterials(renderer) {
   const broad = noiseGrid(8, 8, 5);
   const mottling = noiseGrid(29, 27, 19);
   const pores = noiseGrid(151, 149, 41);
@@ -134,24 +143,24 @@ export function makeMaterials(renderer) {
     out[2] = .65 + barbs * .11;
   };
 
-  function material(colors, sample, { bumpScale, metalness = 0, size = 256, ...options }) {
-    const maps = surfaceMaps(renderer, { colors, sample }, size);
+  async function material(colors, sample, { bumpScale, metalness = 0, size = 256, ...options }) {
+    const maps = await surfaceMaps(renderer, { colors, sample }, size);
     textures.push(...Object.values(maps));
     return new THREE.MeshStandardMaterial({ ...maps, bumpScale, metalness, ...options });
   }
 
   const materials = {
-    oak: material([0x2d180d, 0x7b4b2a, 0xb98a57], wood, { bumpScale: .025, size: 512 }),
-    leather: material([0x241912, 0x5e402e, 0x936846], leather, { bumpScale: .025, side: THREE.DoubleSide }),
-    brass: material([0x30291d, 0x8d6b37, 0xcfaa68], metal, { bumpScale: .01, metalness: .78 }),
-    iron: material([0x1c211e, 0x515550, 0x9b9d92], metal, { bumpScale: .014, metalness: .74 }),
-    paper: material([0x8c623d, 0xc1a06e, 0xe6d3a5], parchment, { bumpScale: .015, side: THREE.DoubleSide }),
-    seal: material([0x44121d, 0x8a2634, 0xc0534e], wax, { bumpScale: .008 }),
-    wax: material([0x92704a, 0xcbac7b, 0xe7d6a9], wax, { bumpScale: .012 }),
-    bone: material([0x5b432c, 0xb79766, 0xe3cbaa], stone, { bumpScale: .004 }),
-    slate: material([0x171c2b, 0x4b5b73, 0x929caf], stone, { bumpScale: .004 }),
-    jade: material([0x132c26, 0x326353, 0x78a08b], stone, { bumpScale: .004 }),
-    feather: material([0x534034, 0xa68d6c, 0xe4d6bd], feather, { bumpScale: .009, side: THREE.DoubleSide })
+    oak: await material([0x2d180d, 0x7b4b2a, 0xb98a57], wood, { bumpScale: .025, size: 512 }),
+    leather: await material([0x241912, 0x5e402e, 0x936846], leather, { bumpScale: .025, side: THREE.DoubleSide }),
+    brass: await material([0x30291d, 0x8d6b37, 0xcfaa68], metal, { bumpScale: .01, metalness: .78 }),
+    iron: await material([0x1c211e, 0x515550, 0x9b9d92], metal, { bumpScale: .014, metalness: .74 }),
+    paper: await material([0x8c623d, 0xc1a06e, 0xe6d3a5], parchment, { bumpScale: .015, side: THREE.DoubleSide }),
+    seal: await material([0x44121d, 0x8a2634, 0xc0534e], wax, { bumpScale: .008 }),
+    wax: await material([0x92704a, 0xcbac7b, 0xe7d6a9], wax, { bumpScale: .012 }),
+    bone: await material([0x5b432c, 0xb79766, 0xe3cbaa], stone, { bumpScale: .004 }),
+    slate: await material([0x171c2b, 0x4b5b73, 0x929caf], stone, { bumpScale: .004 }),
+    jade: await material([0x132c26, 0x326353, 0x78a08b], stone, { bumpScale: .004 }),
+    feather: await material([0x534034, 0xa68d6c, 0xe4d6bd], feather, { bumpScale: .009, side: THREE.DoubleSide })
   };
 
   return { ...materials, textures };
