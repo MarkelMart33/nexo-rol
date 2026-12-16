@@ -94,7 +94,7 @@
 
   function render() {
     const u = user();
-    host.innerHTML = `<div class="prf-wrap"><button class="prf-back" data-back>← Volver a la mesa</button>
+    host.innerHTML = `<div class="prf-wrap"><button class="prf-back" data-back>← Todos los sistemas</button>
       <header class="prf-title"><span class="nexo-seal prf-seal" aria-hidden="true">${esc(initials(u))}</span><div><h1>Tu perfil</h1><p>${u ? 'Tus partidas y fichas se sincronizan con tu cuenta.' : 'Sin cuenta: todo se guarda en este dispositivo.'}</p></div></header>
       <div class="prf-grid"><div class="prf-stack prf-side">${accountPanel()}${backupPanel()}</div><div class="prf-stack">${campaignsPanel()}${charactersPanel()}</div></div></div>`;
     host.querySelector('[data-backup-save]')?.addEventListener('click', saveBackup);

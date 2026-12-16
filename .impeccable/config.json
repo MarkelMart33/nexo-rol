@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-16T11:45:51.197Z",
+        "reason": "DESIGN.md aportado por el usuario: indica Inter o Söhne como sustituta de halyard-display-variable"
+      }
+    ]
+  }
+}

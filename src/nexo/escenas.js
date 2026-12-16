@@ -1,7 +1,7 @@
 /*
  * NEXO · Escenas vivas (window.NEXO_ESCENAS). Cada sistema es un lugar distinto:
  * - una escena dibujada detrás del contenido (src/<sistema>/<sistema>-escena.js, que se carga al abrirlo);
- * - una forma propia de abrirse desde la mesa («umbral»);
+ * - una forma propia de abrirse desde la portada («umbral»);
  * - en el inicio de campaña, lo que une las casillas (hilo rojo, ruta…).
  * El motor pone en la raíz del sistema data-modo: portada, campanas, campana, manual o ficha. En la portada la escena
  * manda; en una ficha se aparta, y en pantallas táctiles se queda quieta para no gastar batería.
