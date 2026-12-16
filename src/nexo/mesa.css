@@ -598,7 +598,8 @@
 .mesa.is-dark .dc-vela>span:not(.dc-say){filter:brightness(.7)}
 /* A oscuras, algo mira desde el borde de la mesa */
 .mesa-eyes{position:absolute;right:4%;top:0;display:flex;gap:9px;padding:6px;opacity:0;pointer-events:none;transition:opacity 1.2s 1.4s}
-.mesa-eyes i{position:static;width:9px;height:6px;border-radius:50%;background:radial-gradient(#e9ff9a,#8fd14a 60%,#4b7a1a);box-shadow:0 0 8px #b9ff6a;animation:dc-blink 4s steps(1) infinite}
+.mesa-eyes i{position:static;width:9px;height:6px;border-radius:50%;background:radial-gradient(#e9ff9a,#8fd14a 60%,#4b7a1a);box-shadow:0 0 8px #b9ff6a;animation:dc-blink 4s steps(1) infinite paused}
+.mesa.is-dark .mesa-eyes i{animation-play-state:running}
 .mesa.is-dark .mesa-eyes{opacity:1;pointer-events:auto;cursor:pointer}
 .mesa.is-dark .mesa-eyes.is-gone{opacity:0;pointer-events:none;transition-delay:0s}
 @keyframes dc-blink{0%,92%,100%{transform:scaleY(1)}94%,97%{transform:scaleY(.1)}}
@@ -777,7 +778,8 @@
 
 /* Solo el atrezo usa lienzos 3D. Nunca se seleccionan ni se estilizan los accesos. */
 .nexo-systems .dc.has-decor-model{position:relative;filter:none;width:220px;height:225px;perspective:none}
-.nexo-systems .dc.has-decor-model>span:not(.dc-say){visibility:hidden;pointer-events:none}
+/* Sin caja no se animan ni gastan: la versión plana solo se usa si no hay 3D. */
+.nexo-systems .dc.has-decor-model>span:not(.dc-say){display:none}
 .nexo-systems .dc.has-decor-model:before{display:none}
 .nexo-systems .dc.has-decor-model .decor-model{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .nexo-systems .dc-tintero.has-decor-model{width:190px;height:145px}
@@ -858,3 +860,8 @@
 .bolsa-tirar:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.6)}
 @media(max-width:420px){.mesa-bolsa .bolsa-quitar{display:none}.bolsa-cuenta{top:3px;right:3px;min-width:22px;padding:2px 5px;font-size:12px}.bolsa-panel{padding:14px 12px 12px}.bolsa-dados{grid-template-columns:repeat(4,1fr);gap:8px}.bolsa-dado{min-height:84px;padding:8px 2px 6px}.bolsa-dado svg{width:38px;height:38px}.bolsa-head h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.mesa-bolsa[open] .bolsa-panel,.mesa-bolsa[open]::backdrop,.bolsa-dados li,.bolsa-chip.is-new{animation:none}.bolsa-dado,.bolsa-dado svg,.bolsa-chip svg,.bolsa-tirar{transition:none}.bolsa-dado:hover:not(:disabled) svg,.bolsa-chip:hover svg{transform:none}}
+
+/* Adornos que terminan de fabricarse con la mesa ya a la vista. */
+.nexo-systems .is-decor-late .decor-model{animation:decor-in .5s ease-out}
+@keyframes decor-in{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){.nexo-systems .is-decor-late .decor-model{animation:none}}

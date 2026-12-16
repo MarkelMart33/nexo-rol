@@ -19,11 +19,6 @@
     let lines = [];
     let angle = -2.4;
     let speed = 0;
-    // Punto de un círculo plano, girado primero en X y luego en Z.
-    const spin = (x, y, rx, rz) => {
-      const y2 = y * Math.cos(rx);
-      return [x * Math.cos(rz) - y2 * Math.sin(rz), x * Math.sin(rz) + y2 * Math.cos(rz), y * Math.sin(rx)];
-    };
     const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
     return {
@@ -85,11 +80,18 @@
           const f = ease((s.age - item.at) / 1.5);
           if (f <= 0) return;
           const turn = t * item.v + (1 - f) * 3;
-          const N = 96;
+          const N = 72;
+          // Punto del anillo, girado primero en X y luego en Z; los giros son los mismos para todos sus puntos.
+          const rx = item.x + dy * .5 + turn * .6;
+          const rz = item.z + dx * .6 + turn;
+          const [cosX, sinX, cosZ, sinZ] = [Math.cos(rx), Math.sin(rx), Math.cos(rz), Math.sin(rz)];
           const place = (a, r) => {
-            const p = spin(Math.cos(a) * r, Math.sin(a) * r, item.x + dy * .5 + turn * .6, item.z + dx * .6 + turn);
-            const z = 3.6 / (3.6 - p[2]);
-            return [cx + p[0] * R * z, cy + p[1] * R * z, p[2]];
+            const x = Math.cos(a) * r;
+            const y = Math.sin(a) * r;
+            const y2 = y * cosX;
+            const depth = y * sinX;
+            const z = R * 3.6 / (3.6 - depth);
+            return [cx + (x * cosZ - y2 * sinZ) * z, cy + (x * sinZ + y2 * cosZ) * z, depth];
           };
           for (let i = 0; i < N * f; i++) {
             const a = i / N * TAU;

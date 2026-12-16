@@ -17,7 +17,7 @@
     da: './src/vampiro/vampire-da-escena.js?v=1',
     tor: './src/tormentas/tormentas-escena.js?v=1',
     cth: './src/cthulhu/cthulhu-escena.js?v=1',
-    pf: './src/pathfinder/pathfinder-escena.js?v=1',
+    pf: './src/pathfinder/pathfinder-escena.js?v=2',
     trv: './src/traveller/traveller-escena.js?v=1'
   };
   const css = document.createElement('link');
@@ -108,7 +108,7 @@
     const w = stage.layer.clientWidth;
     const h = stage.layer.clientHeight;
     if (!w || !h) return false;
-    const scale = stage.scene.scale ? stage.scene.scale() : Math.min(devicePixelRatio || 1, 1.5);
+    const scale = stage.scene.scale ? stage.scene.scale() : lite ? 1 : Math.min(devicePixelRatio || 1, 1.5);
     if (stage.w !== w || stage.h !== h || stage.k !== scale) {
       Object.assign(stage, { w, h, k: scale, painted: false });
       stage.canvas.width = Math.round(w * scale);
@@ -117,23 +117,34 @@
     }
     return true;
   }
+  // Si durante un par de segundos el navegador no llega a unas 40 imágenes por segundo, la escena baja el ritmo y la
+  // nitidez y ya no vuelve a subirlos. Los huecos largos son pausas (otra pestaña, otra vista) y no cuentan.
+  let lite = false;
+  let slow = 0;
+  function tire(gap) {
+    if (lite || gap > 250) return;
+    slow = Math.max(0, slow + (gap > 25 ? gap : -gap * 2));
+    if (slow > 2000) { lite = true; stages.forEach(stage => { stage.painted = false; }); }
+  }
   function tick(now) {
     running = 0;
     let alive = false;
     const dt = Math.min(.05, (now - last) / 1000 || .016);
+    tire(now - last);
     last = now;
     const ease = 1 - Math.exp(-dt * 5);
     pointer.x += (pointer.tx - pointer.x) * ease;
     pointer.y += (pointer.ty - pointer.y) * ease;
     for (const stage of stages.values()) {
-      if (!stage.scene || !shown(stage.host) || !measure(stage)) continue;
+      if (!stage.scene || !shown(stage.host)) continue;
+      // Fuera de las portadas basta con la mitad de imágenes por segundo, y también en un equipo que va justo.
+      const pace = !lite && (stage.mode === 'portada' || stage.mode === 'campanas') ? 14 : 30;
+      if (stage.painted && now - stage.drawn < pace) { alive = true; continue; }
+      if (!measure(stage)) continue;
       const age = (now - stage.born) / 1000;
       const frozen = still.matches || (touch.matches && stage.mode === 'ficha' && age > 1.2);
       if (frozen && stage.painted) continue;
       alive ||= !frozen;
-      // Fuera de las portadas basta con la mitad de imágenes por segundo.
-      const pace = stage.mode === 'portada' || stage.mode === 'campanas' ? 14 : 40;
-      if (!frozen && stage.drawn && now - stage.drawn < pace) continue;
       const step = Math.min(.1, (now - (stage.drawn || now)) / 1000);
       stage.drawn = now;
       const view = stage.layer.getBoundingClientRect();

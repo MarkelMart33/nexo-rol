@@ -1,5 +1,5 @@
 import * as THREE from '../../assets/vendor/three.module.min.js';
-import { canvasTexture, makeMaterials, randomSequence } from './decor-materials.js?v=1';
+import { breathe, canvasTexture, makeMaterials, randomSequence } from './decor-materials.js?v=2';
 
 const TAU = Math.PI * 2;
 const up = new THREE.Vector3(0, 1, 0);
@@ -702,10 +702,33 @@ function unroll(motion) {
   return ease(opening) * (1 - ease(closing));
 }
 
-function makeEnvironment(renderer) {
+// Deja compilándose en segundo plano los dos shaders que usa makeEnvironment, que si no detienen la página un par de
+// segundos la primera vez. Tienen que prepararse con un destino puesto: dibujan en textura, no en pantalla.
+// Usa métodos internos de PMREMGenerator; si al actualizar Three.js cambian, solo se pierde la ventaja.
+const ENVIRONMENT_WIDTH = 512;
+function warmEnvironment(renderer, pmrem) {
+  try {
+    pmrem._setSize(ENVIRONMENT_WIDTH / 4);
+    const target = pmrem._allocateTargets();
+    renderer.setRenderTarget(target);
+    pmrem.compileEquirectangularShader();
+    pmrem._compileMaterial(pmrem._blurMaterial);
+    renderer.setRenderTarget(null);
+    target.dispose();
+  } catch { renderer.setRenderTarget(null); }
+}
+
+async function shadersReady(renderer) {
+  const limit = performance.now() + 8000;
+  while (performance.now() < limit && renderer.info.programs.some(program => program.isReady && !program.isReady())) {
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+}
+
+function makeEnvironment(pmrem) {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 256;
+  canvas.width = ENVIRONMENT_WIDTH;
+  canvas.height = ENVIRONMENT_WIDTH / 2;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#30363b';
   ctx.fillRect(0, 0, 512, 256);
@@ -720,31 +743,50 @@ function makeEnvironment(renderer) {
   const texture = new THREE.CanvasTexture(canvas);
   texture.mapping = THREE.EquirectangularReflectionMapping;
   texture.colorSpace = THREE.SRGBColorSpace;
-  const pmrem = new THREE.PMREMGenerator(renderer);
   const environment = pmrem.fromEquirectangular(texture);
   pmrem.dispose();
   texture.dispose();
   return environment;
 }
 
-let stopPrevious = () => {};
-export function mount(table) {
-  stopPrevious();
+// El taller 3D se monta una sola vez y se queda: al volver a la mesa los adornos ya hechos cambian de hueco y no
+// hay que repetir ni el contexto de WebGL, ni las texturas, ni los shaders.
+const PIXELS = 448;
+let workshop = null;
+
+// Coloca los adornos en la mesa. Devuelve false si el navegador no puede dibujarlos.
+export async function mount(table) {
+  if (workshop?.ready && !workshop.lost) { workshop.attach(table); return true; }
+  if (!workshop || workshop.lost) workshop = { wanted: table, building: null };
+  // Si la mesa se repinta mientras se fabrican, los adornos van a la última.
+  const mine = workshop;
+  mine.wanted = table;
+  mine.building ||= build(mine).catch(error => { console.warn('NEXO: no se han podido montar los adornos 3D.', error); return false; });
+  if (!await mine.building) { if (workshop === mine) workshop = null; return false; }
+  if (mine.wanted === table) mine.attach(table);
+  return true;
+}
+
+async function build(shop) {
   const context = document.createElement('canvas').getContext('webgl2', {
     alpha: true, antialias: true, preserveDrawingBuffer: true
   });
-  if (!context) return;
+  if (!context) return false;
 
-  const pixels = 448;
   const renderer = new THREE.WebGLRenderer({ canvas: context.canvas, context });
-  renderer.setSize(pixels, pixels, false);
+  // Revisar cada shader obliga a esperar a la tarjeta gráfica: más de medio segundo con la página parada.
+  renderer.debug.checkShaderErrors = false;
+  renderer.setSize(PIXELS, PIXELS, false);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.09;
-  const environment = makeEnvironment(renderer);
+  // Esta pregunta espera a la tarjeta gráfica: se hace ahora, que no tiene nada pendiente, y queda apuntada.
+  renderer.capabilities.getMaxAnisotropy();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  warmEnvironment(renderer, pmrem);
+  await breathe(true);
   const scene = new THREE.Scene();
-  scene.environment = environment.texture;
   const camera = new THREE.OrthographicCamera(-2, 2, 2, -2, .1, 25);
   const ambient = new THREE.HemisphereLight(0xffe9ce, 0x3b3c44, 1.35);
   const key = new THREE.DirectionalLight(0xffe1b4, 2.55);
@@ -763,20 +805,27 @@ export function mount(table) {
   floor.castShadow = false;
   floor.rotation.x = -Math.PI / 2;
 
-  const library = makeMaterials(renderer);
-  const items = [];
+  const library = await makeMaterials(renderer);
+  await shadersReady(renderer);
+  const environment = makeEnvironment(pmrem);
+  scene.environment = environment.texture;
+  await breathe(true);
+  const items = new Map();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const listeners = new AbortController();
-  const { signal } = listeners;
+  let table = null;
+  let listeners = new AbortController();
   let frame = 0;
   let playing = null;
-  let disposed = false;
+
+  // Todo lo que cambia el aspecto de un adorno en reposo: si no ha variado, no se vuelve a dibujar.
+  const look = item => ['is-empty', 'is-out', 'is-infused'].map(name => +item.node.classList.contains(name)).join('')
+    + table.classList.contains('is-dark') + item.turn + '/' + item.tilt;
 
   function draw(item, motion = 1) {
-    if (disposed || !item.node.isConnected) return;
+    if (shop.lost || !item.node?.isConnected) return;
     const { node, group, parts, anchor, halfSpan } = item;
     const dark = table.classList.contains('is-dark');
-    for (const object of items) object.group.visible = object === item;
+    for (const object of items.values()) object.group.visible = object === item;
 
     // El giro de reposo va dentro de la escena: el hueco del adorno queda recto y su foco no se tuerce.
     const sway = motion === 1 || parts.bag || parts.scroll ? item.tilt : Math.sin(motion * Math.PI) * .14;
@@ -811,8 +860,9 @@ export function mount(table) {
     camera.lookAt(anchor);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
-    item.ctx.clearRect(0, 0, pixels, pixels);
+    item.ctx.clearRect(0, 0, PIXELS, PIXELS);
     item.ctx.drawImage(renderer.domElement, 0, 0);
+    item.drawn = motion === 1 ? look(item) : '';
   }
 
   function animate(item) {
@@ -830,13 +880,23 @@ export function mount(table) {
     frame = requestAnimationFrame(step);
   }
 
-  for (const node of table.querySelectorAll('[data-egg]')) {
-    const build = props[node.dataset.egg];
-    if (!build) continue;
+  for (const [egg, make] of Object.entries(props)) {
     const group = new THREE.Group();
-    const parts = build(group, library, library.textures);
-    // El ángulo de reposo de cada adorno (--tilt en mesa.css) se aplica a la escena, no a la caja.
-    const turn = -(parseFloat(getComputedStyle(node).getPropertyValue('--tilt')) || 0) * Math.PI / 180;
+    const parts = make(group, library, library.textures);
+    const item = { egg, node: null, group, parts, tilt: 0, turn: 0, drawn: '' };
+    item.canvas = document.createElement('canvas');
+    item.canvas.width = item.canvas.height = PIXELS;
+    item.canvas.className = 'decor-model';
+    item.canvas.setAttribute('aria-hidden', 'true');
+    item.ctx = item.canvas.getContext('2d');
+    items.set(egg, item);
+    await breathe();
+  }
+
+  // Encuadre de un adorno según su ángulo de reposo (--tilt en mesa.css), que se aplica a la escena y no a la caja.
+  function frameUp(item, turn) {
+    const { group, parts } = item;
+    item.turn = turn;
     group.rotation.y = turn;
     const bounds = new THREE.Box3().setFromObject(group);
     const anchor = bounds.getCenter(new THREE.Vector3());
@@ -846,58 +906,82 @@ export function mount(table) {
     // La bolsa es alta y salta: se mira un poco más arriba. El pergamino se acerca un poco.
     if (parts.bag) anchor.y = .5;
     const close = parts.scroll ? .88 : 1;
-    const halfSpan = Math.max(size.x * .67, size.z * .63 + size.y * .20, 1.36) * close;
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = pixels;
-    canvas.className = 'decor-model';
-    canvas.setAttribute('aria-hidden', 'true');
-    const item = { node, group, parts, anchor, halfSpan, canvas, ctx: canvas.getContext('2d'), tilt: 0, turn };
-    items.push(item);
-    scene.add(group);
-    node.append(canvas);
-    draw(item);
-    node.classList.add('has-decor-model');
-
-    node.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || reduced.matches || playing) return;
-      const rect = node.getBoundingClientRect();
-      item.tilt = ((event.clientX - rect.left) / rect.width - .5) * .22;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => draw(item));
-    }, { signal });
-    node.addEventListener('pointerleave', () => {
-      item.tilt = 0;
-      if (!playing) draw(item);
-    }, { signal });
-    node.addEventListener('click', () => {
-      if (parts.flame) items.forEach(other => draw(other));
-      else if (reduced.matches) draw(item);
-      else animate(item);
-    }, { signal });
+    item.anchor = anchor;
+    item.halfSpan = Math.max(size.x * .67, size.z * .63 + size.y * .20, 1.36) * close;
   }
 
-  function dispose() {
-    disposed = true;
+  function place(item, node) {
+    item.node = node;
+    item.tilt = 0;
+    const turn = -(parseFloat(getComputedStyle(node).getPropertyValue('--tilt')) || 0) * Math.PI / 180;
+    if (!item.anchor || item.turn !== turn) frameUp(item, turn);
+    if (item.drawn !== look(item)) draw(item);
+  }
+
+  shop.attach = next => {
+    if (table === next) return;
+    listeners.abort();
+    listeners = new AbortController();
+    cancelAnimationFrame(frame);
+    playing = null;
+    table = next;
+    const { signal } = listeners;
+    for (const node of table.querySelectorAll('[data-egg]')) {
+      const item = items.get(node.dataset.egg);
+      if (!item) { node.classList.remove('has-decor-model'); continue; }
+      place(item, node);
+      node.append(item.canvas);
+      node.classList.add('has-decor-model');
+
+      node.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse' || reduced.matches || playing) return;
+        const rect = node.getBoundingClientRect();
+        item.tilt = ((event.clientX - rect.left) / rect.width - .5) * .22;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => draw(item));
+      }, { signal });
+      node.addEventListener('pointerleave', () => {
+        item.tilt = 0;
+        if (!playing) draw(item);
+      }, { signal });
+      node.addEventListener('click', () => {
+        if (item.parts.flame) items.forEach(other => draw(other));
+        else if (reduced.matches) draw(item);
+        else animate(item);
+      }, { signal });
+    }
+  };
+
+  // Si la tarjeta gráfica suelta el contexto, se quedan las imágenes ya dibujadas y la próxima mesa monta otro taller.
+  renderer.domElement.addEventListener('webglcontextlost', () => {
+    shop.lost = true;
     cancelAnimationFrame(frame);
     listeners.abort();
-    const geometries = new Set(), materials = new Set();
-    scene.traverse(object => {
-      if (object.geometry) geometries.add(object.geometry);
-      if (object.material) materials.add(object.material);
-    });
-    for (const geometry of geometries) geometry.dispose();
-    for (const material of materials) material.dispose();
-    for (const texture of library.textures) texture.dispose();
-    key.shadow.dispose();
-    environment.dispose();
-    renderer.dispose();
-    renderer.forceContextLoss();
-    for (const { node, canvas } of items) {
-      node.classList.remove('has-decor-model');
-      canvas.remove();
-    }
-  }
+  }, { once: true });
 
-  renderer.domElement.addEventListener('webglcontextlost', dispose, { once: true, signal });
-  stopPrevious = () => { if (!disposed) dispose(); };
+  // Los shaders se preparan en segundo plano y cada adorno se dibuja por su cuenta, dejando respirar a la página.
+  // Van de uno en uno porque dependen de las luces que hay a la vista, y la vela trae la suya.
+  await Promise.all([floor, ...[...items.values()].map(item => item.group)].map(object => renderer.compileAsync(object, camera, scene)));
+  for (const { group } of items.values()) scene.add(group);
+  table = shop.wanted;
+  for (const node of table.querySelectorAll('[data-egg]')) {
+    const item = items.get(node.dataset.egg);
+    if (!item || shop.lost) continue;
+    place(item, node);
+    await breathe(true);
+  }
+  table = null;
+  shop.ready = !shop.lost;
+  if (shop.ready) {
+    // Al apagar la vela cambia la luz y hacen falta otros shaders: se dejan listos para que no dé un tirón.
+    const later = window.requestIdleCallback || (run => setTimeout(run, 1200));
+    later(() => {
+      if (shop.lost) return;
+      for (const { group } of items.values()) group.visible = false;
+      scene.environment = null;
+      renderer.compileAsync(scene, camera);
+      scene.environment = environment.texture;
+    });
+  }
+  return shop.ready;
 }

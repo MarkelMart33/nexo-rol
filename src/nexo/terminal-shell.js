@@ -6,8 +6,11 @@
     stylesheet.href = './src/nexo/terminal-shell.css?v=1';
     const table = document.createElement('link');
     table.rel = 'stylesheet';
-    table.href = './src/nexo/mesa.css?v=16';
+    table.href = './src/nexo/mesa.css?v=17';
+    // Los adornos 3D leen su ángulo de reposo en este CSS.
+    const tableStyle = new Promise(resolve => { table.onload = table.onerror = resolve; });
     document.head.append(stylesheet, table);
+    let decor = null;
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const hub = document.createElement('section');
@@ -63,14 +66,39 @@
       document.documentElement.classList.remove('nexo-system-selected');
     }
 
+    // Los adornos reservan su hueco desde el principio, sin dibujar la versión plana: esa solo sale si no hay 3D.
+    function showDecor(table) {
+      const eggs = [...table.querySelectorAll('[data-egg]')];
+      if (decor === false) return;
+      eggs.forEach(egg => egg.classList.add('has-decor-model'));
+      const flat = () => { decor = false; hub.querySelectorAll('[data-egg]').forEach(egg => egg.classList.remove('has-decor-model')); };
+      const put = module => {
+        decor = module;
+        return module.mount(table).then(ok => { if (!ok) flat(); });
+      };
+      if (decor) { put(decor); return; }
+      Promise.all([import('./decor-models.js?v=4'), tableStyle]).then(([module]) => {
+        if (!table.isConnected) return;
+        // Si la pantalla de carga ya no los tapa, aparecen con un fundido.
+        return put(module).then(() => { if (!document.getElementById('introScreen')) table.classList.add('is-decor-late'); });
+      }).catch(error => { console.warn('Atrezo 3D no disponible; se conserva la vista compatible.', error); flat(); });
+    }
+
+    // Lo que la mesa enseña de la cuenta: el nombre y las iniciales de la etiqueta del perfil.
+    function owner() {
+      const user = window.NEXO_CLOUD?.user;
+      const name = String(user?.user_metadata?.display_name || '').trim();
+      return {
+        profileName: user ? name || 'Tu perfil' : 'Sin cuenta',
+        initials: Array.from((name || user?.email?.trim() || 'N').toLocaleUpperCase('es')).slice(0, 2).join('')
+      };
+    }
+
     function render(view = 'home') {
       if (view === 'home') {
         const icons = window.NEXO_ICONS || {};
         const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        const user = window.NEXO_CLOUD?.user;
-        const name = String(user?.user_metadata?.display_name || '').trim();
-        const profileName = user ? name || 'Tu perfil' : 'Sin cuenta';
-        const initials = Array.from((name || user?.email?.trim() || 'N').toLocaleUpperCase('es')).slice(0, 2).join('');
+        const { profileName, initials } = owner();
         const now = new Date();
         const clock = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
         const date = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -143,7 +171,7 @@
           object.before(slot); slot.append(object);
         });
         const decorationTable = hub.querySelector('.mesa');
-        import('./decor-models.js?v=3').then(module => { if (decorationTable.isConnected) module.mount(decorationTable); }).catch(error => console.warn('Atrezo 3D no disponible; se conserva la vista compatible.', error));
+showDecor(decorationTable);
         hub.querySelector('[data-profile]').addEventListener('click', () => {
           away();
           if (window.NEXO_PROFILE) window.NEXO_PROFILE.open({ onExit: openHub });
@@ -383,7 +411,13 @@
 
     render();
     // Actualiza el estado de la cuenta y las iniciales del perfil al iniciar sesión.
-    document.addEventListener('nexo:account-ready', () => render());
+    document.addEventListener('nexo:account-ready', () => {
+      const tag = hub.querySelector('.mesa-tag');
+      if (!tag) return;
+      const { profileName, initials } = owner();
+      tag.querySelector('.mesa-tag-monogram').textContent = initials;
+      tag.querySelector('.mesa-tag-name').textContent = profileName;
+    });
     // La mesa está lista bajo la pantalla de carga, así que nunca asoma el listado de Traveller.
     // La pantalla de cuenta queda por encima y, al cerrarse, deja ver la mesa.
     hub.hidden = false;
