@@ -1,7 +1,7 @@
 /* NEXO · Pathfinder: carta de navegación del Mar Interior bajo un cielo violeta, con latón, turquesa de piedra eón y bermellón. */
 .pf{--pf-night:#140b1e;--pf-plum:#24142f;--pf-violet:#3a2150;--pf-line:#4f3566;--pf-gold:#e0b65a;--pf-gold-dim:#a9853f;--pf-aeon:#5fd6c6;--pf-aeon-dim:#3a9a8f;--pf-mist:#d8cbe3;--pf-mist-dim:#9c8bb0;
   --pf-chart:#f2e6c8;--pf-chart-dark:#e2d0a4;--pf-ink:#2c1d33;--pf-ink-soft:#5e4a63;--pf-ink-faint:#8f7c86;--pf-red:#b2361f;--pf-sea:#2f7f86;
-  --pf-display:'Cinzel','Trajan Pro',var(--nexo-fell,'IM Fell English SC'),Georgia,serif;--pf-body:'Alegreya','Palatino Linotype','Book Antiqua',Georgia,serif;
+  --pf-display:'Almendra','Trajan Pro',var(--nexo-fell,'IM Fell English SC'),Georgia,serif;--pf-body:'Alegreya','Palatino Linotype','Book Antiqua',Georgia,serif;
   position:fixed;inset:0;z-index:1100;overflow:auto;color:var(--pf-mist);font-family:var(--pf-body);font-size:18px;
   background:radial-gradient(ellipse 60% 45% at 15% -8%,#6a3c8a55,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 110%,#1f5f6466,transparent 70%),linear-gradient(170deg,#1d1029,var(--pf-night) 60%,#0c0612)}
 .pf[hidden]{display:none}
@@ -27,7 +27,6 @@ html.nexo-pathfinder-open,html.nexo-pathfinder-open body{overflow:hidden}
 .pf-main{position:relative;max-width:1180px;margin:0 auto;padding:52px 24px 80px}
 .pf-kicker{margin:0;color:var(--pf-aeon-dim);font:500 12.5px var(--pf-display);letter-spacing:.2em}
 .pf-main h1{margin:14px 0;font:700 clamp(36px,6vw,60px)/1.05 var(--pf-display);letter-spacing:.04em;color:var(--pf-chart)}
-.pf-main h1 em{font-style:normal;color:var(--pf-gold);text-shadow:0 0 30px #e0b65a55}
 .pf-intro{max-width:720px;color:var(--pf-mist);line-height:1.55;font-size:20px}
 .pf-quote{margin:42px 0 0;color:var(--pf-mist-dim);font:italic 400 19px var(--pf-body);text-align:center;letter-spacing:.04em}
 .pf-actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
@@ -230,13 +229,48 @@ li.is-trained .pf-skill-total{color:var(--pf-sea)}
 .ap-pf .ap-appbar-home:hover{border-color:var(--pf-gold);background:#e0b65a1f}
 
 /* ───── Rediseño detallado: rosa de los vientos, oro batido y piedra eón ───── */
-@keyframes pf-gilt{from{background-position:130% 0}to{background-position:-30% 0}}
 @keyframes pf-needle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
-.pf-main h1 em{background:linear-gradient(100deg,#a9853f 0%,#e0b65a 35%,#fff1c4 50%,#e0b65a 65%,#a9853f 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #e0b65a55);animation:pf-gilt 2.6s cubic-bezier(.16,.84,.24,1) .2s both}
 .pf-panel::after{content:'';position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;pointer-events:none;opacity:.12;background:conic-gradient(#2f7f86 0 12.5%,transparent 0 25%,#2f7f86 0 37.5%,transparent 0 50%,#2f7f86 0 62.5%,transparent 0 75%,#2f7f86 0 87.5%,transparent 0);-webkit-mask:radial-gradient(circle,#000 0 30%,transparent 31% 33%,#000 34% 48%,transparent 49%);mask:radial-gradient(circle,#000 0 30%,transparent 31% 33%,#000 34% 48%,transparent 49%);transition:transform 1.2s cubic-bezier(.16,.84,.24,1),opacity .4s}
 .pf-panel:hover::after,.pf-panel:focus-within::after{transform:rotate(45deg);opacity:.2}
 .pf-panel h2 span{background:radial-gradient(circle at 35% 28%,#e0563c,var(--pf-red) 55%,#7a2312);box-shadow:inset 0 0 0 2px #8a2614,inset 0 0 0 4px #e0b65a55,0 3px 6px -2px #000a}
 .pf-stats div{box-shadow:inset 0 -2px 0 #b2361f22,0 1px 0 #fff8 inset,0 6px 10px -8px #2c1d33}
 .pf-chip.is-on{box-shadow:0 0 0 1px #5fd6c6,0 0 14px -2px #5fd6c6aa}
 .pf-brand>:first-child{animation:pf-needle 6s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.pf-main h1 em{animation:none;background-position:50% 0}.pf-panel::after{transition:none}.pf-brand>:first-child{animation:none}}
+@media(prefers-reduced-motion:reduce){.pf-panel::after{transition:none}.pf-brand>:first-child{animation:none}}
+
+/* ───── Identidad: cartas de navegación desplegadas sobre el cielo de Golarion ───── */
+.pf-top{max-width:none;padding-inline:max(24px,calc(50vw - 616px))}
+.pf-main h1{font:700 clamp(48px,7.2vw,92px)/.95 var(--pf-display);letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 20px #140b1e}
+.pf-intro{color:#e3d8ec;text-shadow:0 0 12px #140b1e,0 0 12px #140b1e}
+/* Pestañas: escalas a lo largo de una ruta; la activa es el destino. */
+html.fx .pf .ap-tabs{gap:34px;padding:0 0 22px;border:0;border-radius:0;background:linear-gradient(90deg,#e0b65a 0 8px,transparent 8px 15px) 0 calc(100% - 8px)/15px 2px repeat-x;box-shadow:none;overflow:visible}
+.pf .ap-tab{position:relative;padding:8px 2px 12px;border-radius:0;font:700 20px var(--pf-display);letter-spacing:.01em;text-transform:none;color:#cdbcdc;overflow:visible}
+.pf .ap-tab::after{content:'';position:absolute;left:50%;bottom:-20px;width:11px;height:11px;margin-left:-6px;border:2px solid #e0b65a;border-radius:50%;background:#24142f;transition:transform .35s cubic-bezier(.2,.9,.3,1.1),background .2s}
+.pf .ap-tab:hover::after{background:#e0b65a}
+html.fx .pf .ap-tab.is-active{background:none;color:#fff1c8;box-shadow:none}
+.pf .ap-tab.is-active::after{border:0;width:24px;height:24px;bottom:-27px;margin-left:-12px;border-radius:0;background:#e5603f;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);transform:rotate(180deg)}
+/* Tarjetas: hoja de carta náutica con cuadrícula, costa y rosa de los vientos. */
+.pf-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px}
+html.fx .pf .pf-card{position:relative;align-items:flex-end;min-height:162px;padding:20px 20px 18px;border:0;border-radius:2px;overflow:hidden;color:var(--pf-ink);background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 170' preserveAspectRatio='xMaxYMid slice' fill='none' stroke='%232f7f86'%3E%3Cpath d='M205 0c-9 22 18 30 10 50s-34 12-28 36 42 10 46 34-14 30-4 50' stroke-width='1.6' opacity='.75'/%3E%3Cpath d='M214 0c-9 20 18 32 10 53s-32 12-27 31 41 12 46 37-12 28-4 49M224 0c-8 18 18 34 10 56s-29 12-25 27 39 13 45 39-9 26-3 48' opacity='.35'/%3E%3Cpath d='M0 42h380M0 84h380M0 126h380M76 0v170M152 0v170M228 0v170M304 0v170' stroke='%238f7c86' stroke-width='.6' opacity='.5'/%3E%3C/svg%3E") center/cover,var(--pf-grain),linear-gradient(165deg,#f8edd2,#dcc797);background-blend-mode:normal,multiply,normal;box-shadow:inset 0 0 0 5px #f2e6c8,inset 0 0 0 6px #a9853f,0 18px 28px -16px #000}
+html.fx .pf .pf-card:is(:hover,:focus-visible){box-shadow:inset 0 0 0 5px #f2e6c8,inset 0 0 0 7px #2f7f86,0 26px 36px -16px #000}
+.pf-list :is(.pf-card-mark,.ap-camp-mark){position:absolute;right:20px;top:18px;display:grid;place-items:center;width:84px;height:84px;padding:0;border:0;opacity:1;color:#b2361f;background:none;box-shadow:none;font:700 64px/1 var(--pf-display);transition:transform .9s cubic-bezier(.2,.9,.3,1.08)}
+.pf-card:is(:hover,:focus-visible) .pf-card-mark{transform:rotate(90deg)}
+.pf-card-copy{position:relative}
+.pf-card-copy b{max-width:72%;color:var(--pf-ink);font:700 27px/1 var(--pf-display);letter-spacing:0;white-space:normal}
+.pf-card-copy small{color:#4c3a52;font-size:17px}
+.pf-card-play{display:block;margin-top:7px;color:#17525a;font:italic 400 17px/1.35 var(--pf-body)}
+.pf-list .pf-badge{position:absolute;left:20px;top:16px;padding:0;border:0;color:#6a5570;font:400 15px var(--pf-display);letter-spacing:0}
+.pf-list .pf-badge.is-done{color:#9c2d18}
+@media(max-width:560px){html.fx .pf .ap-tabs{gap:24px}.pf .ap-tab{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.pf-card:hover .pf-card-mark{transform:none}}
+/* Inicio de campaña: escalas de la expedición, a distintas alturas sobre la ruta (escenas.js). */
+.ap-pf .ap-home .ap-hero h1{font-size:clamp(46px,7vw,92px)}
+.ap-pf .ap-home .ap-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 54px;margin-top:38px;padding-bottom:34px}
+html.fx .pf .ap-home .ap-tile{min-height:142px;border-radius:2px}
+html.fx .pf .ap-home .ap-tile:nth-child(even){translate:0 30px}
+.ap-pf .ap-home .ap-tile b{font:700 20px/1.1 var(--pf-display);letter-spacing:0;text-transform:none;white-space:normal}
+.ap-pf .ap-home .ap-tile small{color:#17525a;font-size:16px}
+.ap-pf .ap-hero-premise{color:#e3d8ec}
+@media(max-width:900px){.ap-pf .ap-home .ap-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px}}
+@media(max-width:620px){.ap-pf .ap-home .ap-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}}

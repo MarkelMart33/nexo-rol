@@ -583,11 +583,11 @@
     const rows = store.characters.filter(ch => ch.era === side);
     const cards = rows.length ? rows.map(ch => {
       const done = isComplete(ch);
-      return `<button class="vtm-card" data-open="${esc(ch.id)}"><span class="vtm-card-sigil">${esc((ch.name || '?').trim().charAt(0).toUpperCase() || '?')}</span><span class="vtm-card-copy"><b>${esc(ch.name || 'Vástago sin nombre')}</b><small>${esc(clanOf(ch).name)} · ${generation(ch)}ª generación${ch.concept ? ' · ' + esc(ch.concept) : ''}</small></span><span class="vtm-badge ${done ? 'is-done' : ''}">${done ? 'COMPLETO' : 'EN CREACIÓN'}</span></button>`;
+      return `<button class="vtm-card" data-open="${esc(ch.id)}"><span class="vtm-card-sigil">${esc((ch.name || '?').trim().charAt(0).toUpperCase() || '?')}</span><span class="vtm-card-copy"><b>${esc(ch.name || 'Vástago sin nombre')}</b><small>${esc(clanOf(ch).name)} · ${generation(ch)}ª generación${ch.concept ? ' · ' + esc(ch.concept) : ''}</small>${juego?.brief(ch) ? `<i class="vtm-card-play">${esc(juego.brief(ch))}</i>` : ''}</span><span class="vtm-badge ${done ? 'is-done' : ''}">${done ? 'COMPLETO' : 'EN CREACIÓN'}</span></button>`;
     }).join('') : (side === 'da' ? '<div class="vtm-empty"><span>✠</span><b>El códice aún está en blanco</b><small>Escribe en él el nombre de tu primer Cainita.</small></div>' : '<div class="vtm-empty"><span>☩</span><b>La noche aún está vacía</b><small>Abraza a tu primer vástago de las noches modernas.</small></div>');
     const intro = side === 'da'
-      ? `<p class="vtm-kicker">NEXO / VAMPIRO: EDAD OSCURA · 20º ANIVERSARIO</p><h1>Crónicas de los <em>Cainitas</em></h1><p class="vtm-intro">Anno Domini MCCXLII. Crea a tus Cainitas con las reglas de Edad Oscura V20: sus clanes, sus sendas, sus habilidades y trasfondos, puntos gratuitos y experiencia.</p><div class="vtm-actions"><button class="vtm-button" data-new="da">✚ ESCRIBIR UN NUEVO CAINITA</button>${kit?.importButton() || ''}<button class="vtm-button ghost" data-exit>← VOLVER A LA MESA</button></div>`
-      : `<p class="vtm-kicker">NEXO / VAMPIRO: LA MASCARADA · 20º ANIVERSARIO</p><h1>Tus <em>vástagos</em></h1><p class="vtm-intro">Crea personajes de las noches modernas con las reglas de V20: prioridades de atributos y habilidades, disciplinas, trasfondos, virtudes, puntos gratuitos y experiencia.</p><div class="vtm-actions"><button class="vtm-button" data-new="v20">✚ ABRAZAR UN NUEVO VÁSTAGO</button>${kit?.importButton() || ''}<button class="vtm-button ghost" data-exit>← VOLVER A LA MESA</button></div>`;
+      ? `<h1>Crónicas de los Cainitas</h1><p class="vtm-intro">Anno Domini MCCXLII. Crea a tus Cainitas con las reglas de Edad Oscura V20: sus clanes, sus sendas, sus habilidades y trasfondos, puntos gratuitos y experiencia.</p><div class="vtm-actions"><button class="vtm-button" data-new="da">✚ ESCRIBIR UN NUEVO CAINITA</button>${kit?.importButton() || ''}<button class="vtm-button ghost" data-exit>← VOLVER A LA MESA</button></div>`
+      : `<h1>Tus vástagos</h1><p class="vtm-intro">Crea personajes de las noches modernas con las reglas de V20: prioridades de atributos y habilidades, disciplinas, trasfondos, virtudes, puntos gratuitos y experiencia.</p><div class="vtm-actions"><button class="vtm-button" data-new="v20">✚ ABRAZAR UN NUEVO VÁSTAGO</button>${kit?.importButton() || ''}<button class="vtm-button ghost" data-exit>← VOLVER A LA MESA</button></div>`;
     frame(`${ap?.tabs('personajes') || ''}${intro}<div class="vtm-list">${cards}</div>`);
     host.querySelectorAll('[data-new]').forEach(button => button.addEventListener('click', () => openEditor(newCharacter(button.dataset.new))));
     host.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
@@ -936,11 +936,11 @@
     if (host) return;
     const fonts = document.createElement('link');
     fonts.rel = 'stylesheet';
-    fonts.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:wght@400;600&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap';
+    fonts.href = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Cinzel:wght@400;600&family=EB+Garamond:wght@400;600&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap';
     document.head.append(fonts);
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = './src/vampiro/vampire.css?v=7';
+    stylesheet.href = './src/vampiro/vampire.css?v=8';
     document.head.append(stylesheet);
     host = document.createElement('section');
     host.id = 'nexoVampire';

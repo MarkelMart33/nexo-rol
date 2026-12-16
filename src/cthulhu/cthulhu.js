@@ -566,9 +566,9 @@
     const rows = store.characters;
     const cards = rows.length ? rows.map(ch => {
       const done = isComplete(ch);
-      return `<button class="cth-card" data-open="${esc(ch.id)}"><span class="cth-card-tab">EXP. ${esc(ch.id.slice(0, 4).toUpperCase())}</span><span class="cth-card-copy"><b>${esc(ch.name || 'Investigador sin nombre')}</b><small>${esc(describe(ch))}</small></span><span class="cth-stamp ${done ? 'is-done' : ''}">${done ? 'COMPLETO' : 'EN CURSO'}</span></button>`;
+      return `<button class="cth-card" data-open="${esc(ch.id)}"><span class="cth-card-tab">EXP. ${esc(ch.id.slice(0, 4).toUpperCase())}</span><span class="cth-card-copy"><b>${esc(ch.name || 'Investigador sin nombre')}</b><small>${esc(describe(ch))}</small>${juego?.brief(ch) ? `<i class="cth-card-play">${esc(juego.brief(ch))}</i>` : ''}</span><span class="cth-stamp ${done ? 'is-done' : ''}">${done ? 'COMPLETO' : 'EN CURSO'}</span></button>`;
     }).join('') : `<div class="cth-empty"><span aria-hidden="true">${window.NEXO_ICONS?.cthulhu || ''}</span><b>El archivo está vacío</b><small>Pulsa «Abrir un expediente» para crear tu primer investigador.</small></div>`;
-    frame(`${ap?.tabs('personajes') || ''}<p class="cth-kicker">NEXO / LA LLAMADA DE CTHULHU · 7ª EDICIÓN</p><h1>Tus <em>investigadores</em></h1><p class="cth-intro">Crea investigadores de los años veinte: características, edad, Suerte, ocupación, puntos de habilidad y trasfondo. NEXO calcula puntos de vida, Cordura, puntos de magia, movimiento, bonificación al daño y corpulencia, y guarda las fichas en este dispositivo y en tu cuenta.</p><div class="cth-actions"><button class="cth-button" data-new>ABRIR UN EXPEDIENTE</button>${kit?.importButton() || ''}<button class="cth-button ghost" data-exit>← VOLVER A LA MESA</button></div><div class="cth-list">${cards}</div><p class="cth-quote">«Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.»</p>`);
+    frame(`${ap?.tabs('personajes') || ''}<h1>Tus investigadores</h1><p class="cth-intro">Crea investigadores de los años veinte: características, edad, Suerte, ocupación, puntos de habilidad y trasfondo. NEXO calcula puntos de vida, Cordura, puntos de magia, movimiento, bonificación al daño y corpulencia, y guarda las fichas en este dispositivo y en tu cuenta.</p><div class="cth-actions"><button class="cth-button" data-new>ABRIR UN EXPEDIENTE</button>${kit?.importButton() || ''}<button class="cth-button ghost" data-exit>← VOLVER A LA MESA</button></div><div class="cth-list">${cards}</div><p class="cth-quote">«Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.»</p>`);
     host.querySelector('[data-new]').addEventListener('click', () => openEditor(newCharacter()));
     host.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
       const ch = store.characters.find(item => item.id === button.dataset.open);
@@ -795,7 +795,7 @@
     fonts.href = 'https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap';
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = './src/cthulhu/cthulhu.css?v=4';
+    stylesheet.href = './src/cthulhu/cthulhu.css?v=5';
     document.head.append(fonts, stylesheet);
     host = document.createElement('section');
     host.id = 'nexoCthulhu';
@@ -835,5 +835,7 @@
   // Resumen de las fichas para el perfil.
   const list = () => load().characters.map(ch => ({ id: ch.id, name: ch.name, summary: describe(ch) }));
 
-  window.NEXO_CTHULHU = { open, close, list };
+  // Cordura del investigador abierto: la usa la escena para acercar más o menos los tentáculos.
+  const sanity = () => (current && juego ? juego.get(current, 'san') : null);
+  window.NEXO_CTHULHU = { open, close, list, sanity };
 })();
